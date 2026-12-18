@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#14532d">
+<meta name="description" content="Fasal Panna — 3D flip-page Rajasthan crop pest, disease, IPM, branded molecule & Bigha spray dose cards.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fasal Panna">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Fasal Panna — 8-Crop Visual Field &amp; Counter Guide</title>
+<style>
+:root{
+  --p:#14532d;--p2:#166534;--accent:#dc2626;
+  --bg:#0f172a;--card:#ffffff;--txt:#0f172a;--mut:#475569;--bdr:#e2e8f0;
+  --soft:#f0fdf4;--soft-bdr:#86efac;--amb-bg:#fffbeb;--amb:#92400e;
+  --blu-bg:#eff6ff;--blu:#1e40af;
+}
+body.sunlight{
+  --bg:#000000;--card:#ffffff;--txt:#000000;--mut:#0f172a;--bdr:#000000;
+  --p:#052e16;--p2:#14532d;--soft:#dcfce7;--soft-bdr:#14532d;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;width:100%;overflow:hidden;background:var(--bg);color:var(--txt);overscroll-behavior:none}
+
+/* Fixed 100dvh Inshorts Mobile Shell */
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:0 auto;background:#1e293b;position:relative;box-shadow:0 0 40px rgba(0,0,0,.55)}
+
+/* Slim Top Bar */
+.topbar{background:var(--p);color:#fff;padding:8px 9px;display:flex;justify-content:space-between;align-items:center;gap:4px;z-index:25;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:5px;font-weight:900;font-size:.92rem;letter-spacing:-.2px;min-width:0;cursor:pointer}
+.brand-tag{background:var(--accent);color:#fff;font-size:.57rem;padding:2px 5px;border-radius:4px;text-transform:uppercase;letter-spacing:.4px;flex-shrink:0}
+.net-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;flex-shrink:0}
+.net-dot.off{background:#fbbf24}
+.top-actions{display:flex;gap:4px;align-items:center;flex-shrink:0}
+.tbtn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.22);padding:5px 7px;border-radius:999px;font-size:.7rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:3px;text-decoration:none;white-space:nowrap}
+.tbtn.install-pill{background:#22c55e;color:#052e16;border-color:#86efac;display:none}
+.tbtn.install-pill.show{display:inline-flex}
+.tbtn.bm-pill.has{background:#fde047;color:#713f12;border-color:#facc15}
+.tbtn.ask-pill{background:rgba(59,130,246,.32);border-color:#93c5fd}
+.tbtn.setup-pill{background:#fef08a;color:#713f12;border-color:#fde047}
+.tbtn.lang-pill{background:#fff;color:var(--p);border-color:#fff}
+
+/* Partner Co-Branding Ribbon (Shows automatically when opened via ?shop= or District Partner) */
+.partner-bar{background:linear-gradient(90deg,#fffbeb,#fef3c7);color:#78350f;padding:5px 10px;font-size:.72rem;font-weight:800;display:none;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #fcd34d;flex-shrink:0;z-index:22}
+.partner-bar.show{display:flex}
+.partner-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.partner-btns{display:flex;gap:4px;align-items:center;flex-shrink:0}
+.p-cta{background:#16a34a;color:#fff;border:none;border-radius:999px;padding:3px 8px;font-size:.68rem;font-weight:900;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:3px}
+.p-clear{background:transparent;color:#92400e;border:1px solid #f59e0b;border-radius:50%;width:18px;height:18px;font-size:.65rem;font-weight:900;cursor:pointer;line-height:1}
+
+/* Horizontal 1-Tap Saved + 8-Crop Spaces Strip */
+.crop-bar{background:#0f172a;padding:6px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.1);z-index:20}
+.crop-bar::-webkit-scrollbar{display:none}
+.cchip{background:rgba(255,255,255,.1);color:#cbd5e1;border:1px solid rgba(255,255,255,.14);padding:5px 11px;border-radius:999px;font-size:.75rem;font-weight:800;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.cchip.rec{border-color:#4ade80;color:#dcfce7}
+.cchip.saved-chip{border-color:#facc15;color:#fef08a;background:rgba(250,204,21,.12)}
+.cchip.saved-chip.on{background:#facc15;color:#422006;border-color:#facc15}
+.cchip.on{background:#22c55e;color:#052e16;border-color:#22c55e}
+
+/* 3D Split-Hinge Page-Flip Stage + Snap Fallback */
+.stage-wrap{flex:1;position:relative;overflow:hidden;perspective:1500px;touch-action:none}
+.stage-wrap.snap-mode{overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;touch-action:pan-y;perspective:none;scrollbar-width:none}
+.stage-wrap.snap-mode::-webkit-scrollbar{display:none}
+
+.slide{position:absolute;inset:0;padding:8px 10px 10px;display:flex;flex-direction:column;pointer-events:none;visibility:hidden}
+.slide.active{visibility:visible;pointer-events:auto;z-index:5}
+.stage-wrap.snap-mode .slide{position:relative;inset:auto;height:100%;width:100%;visibility:visible;pointer-events:auto;scroll-snap-align:start;scroll-snap-stop:always}
+
+/* 3D Split-Page Flip Rig */
+.flip-rig{position:absolute;inset:8px 10px 10px;z-index:12;pointer-events:none;display:none;perspective:1500px}
+.flip-rig.on{display:block}
+.half-static{position:absolute;left:0;right:0;height:50%;overflow:hidden;border-radius:18px 18px 0 0}
+.half-static.bot{top:50%;border-radius:0 0 18px 18px}
+.half-static.top{top:0}
+.half-inner{position:absolute;left:0;right:0;height:200%}
+.half-static.top .half-inner{top:0}
+.half-static.bot .half-inner{top:-100%}
+.shade-layer{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .05s linear}
+
+.flip-leaf{position:absolute;left:0;right:0;top:50%;height:50%;transform-origin:top center;transform-style:preserve-3d;will-change:transform}
+.flip-leaf.from-top{top:0;transform-origin:bottom center}
+.leaf-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card)}
+.leaf-face.front{border-radius:0 0 18px 18px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.flip-leaf.from-top .leaf-face.front{border-radius:18px 18px 0 0}
+.leaf-face.back{transform:rotateX(180deg);border-radius:18px 18px 0 0;box-shadow:0 -12px 28px rgba(0,0,0,.35)}
+.flip-leaf.from-top .leaf-face.back{border-radius:0 0 18px 18px}
+.leaf-face .half-inner{height:200%;left:0;right:0;position:absolute}
+.flip-leaf.from-bot .leaf-face.front .half-inner{top:-100%}
+.flip-leaf.from-bot .leaf-face.back .half-inner{top:0}
+.flip-leaf.from-top .leaf-face.front .half-inner{top:0}
+.flip-leaf.from-top .leaf-face.back .half-inner{top:-100%}
+.crease-line{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(15,23,42,.22);z-index:20}
+
+/* Single Panna Card */
+.scard{background:var(--card);border-radius:18px;flex:1;height:100%;width:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.28);position:relative;border:1.5px solid var(--bdr)}
+
+/* Top ~37% Visual Hero */
+.hero{height:37%;min-height:164px;max-height:244px;position:relative;background:#0f172a;overflow:hidden;flex-shrink:0}
+.hero img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,.55) 0%,transparent 38%,transparent 65%,rgba(2,6,23,.72) 100%);pointer-events:none}
+.hero-top{position:absolute;top:9px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;z-index:2;pointer-events:none}
+.hbadge{font-size:.68rem;font-weight:900;padding:3px 9px;border-radius:999px;backdrop-filter:blur(6px);color:#fff;background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.22)}
+.hbadge.pest{background:rgba(154,52,18,.92)}
+.hbadge.disease{background:rgba(109,40,217,.92)}
+.hbadge.seed{background:rgba(21,128,61,.92)}
+.hbadge.rule{background:rgba(29,78,216,.92)}
+
+.hero-bm{position:absolute;bottom:10px;left:10px;z-index:3;background:rgba(15,23,42,.78);color:#fff;border:1px solid rgba(255,255,255,.28);font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.hero-bm.saved{background:#facc15;color:#422006;border-color:#fef08a;font-weight:900}
+.zoom-pill{position:absolute;bottom:10px;right:10px;z-index:3;background:rgba(15,23,42,.78);color:#fff;border:1px solid rgba(255,255,255,.25);font-size:.66rem;font-weight:800;padding:4px 8px;border-radius:99px;cursor:pointer}
+
+/* Seam Tag */
+.seam-bar{display:flex;justify-content:space-between;align-items:center;padding:0 14px;margin-top:-12px;z-index:4;position:relative;flex-shrink:0}
+.seam-tag{background:var(--accent);color:#fff;font-size:.65rem;font-weight:900;padding:3px 9px;border-radius:4px;letter-spacing:.4px;text-transform:uppercase;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.seam-tag.green{background:var(--p2)}
+.seam-tag.blue{background:#1d4ed8}
+.seam-organ{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-size:.67rem;font-weight:800;padding:2px 8px;border-radius:99px}
+
+/* Middle Crisp "Covered-Once" Body */
+.cbody{flex:1;padding:8px 13px 6px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;gap:5px;touch-action:pan-y}
+.headline{font-size:1.03rem;font-weight:900;line-height:1.24;color:var(--txt);letter-spacing:-.2px;cursor:pointer}
+
+.digest{display:grid;gap:4.5px}
+.dline{font-size:.8rem;line-height:1.34;color:var(--txt);background:#f8fafc;border-left:3.5px solid #cbd5e1;padding:4.5px 8px;border-radius:0 7px 7px 0}
+.dline.sym{border-left-color:#dc2626;background:#fef2f2}
+.dline.ipm{border-left-color:#16a34a;background:#f0fdf4}
+.dline.look{border-left-color:#f59e0b;background:#fffbeb;font-size:.75rem}
+.dline b{font-weight:800}
+
+/* Compact Dose + Molecule Switcher */
+.dose-card{background:var(--soft);border:1.5px solid var(--soft-bdr);border-radius:11px;padding:7px 9px}
+.mol-tabs{display:flex;gap:4px;margin-bottom:5px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
+.mol-tabs::-webkit-scrollbar{display:none}
+.mtab{background:#fff;border:1px solid #86efac;color:var(--p);font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.mtab.on{background:var(--p);color:#fff;border-color:var(--p)}
+.mol-title{font-size:.82rem;font-weight:900;color:var(--p);display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
+.mol-title span.grp{font-size:.65rem;background:#fff;color:#334155;border:1px solid #cbd5e1;padding:1px 6px;border-radius:5px;font-weight:800}
+
+.brands-inline{font-size:.72rem;color:#1e3a8a;font-weight:800;margin:2px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brands-inline span{color:var(--mut);font-weight:700}
+
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}
+.mbox{background:#fff;border:1px solid #bbf7d0;border-radius:8px;padding:4px 3px}
+.mbox small{display:block;font-size:.59rem;font-weight:800;color:var(--mut);text-transform:uppercase}
+.mbox b{font-size:.86rem;color:var(--p);display:block;line-height:1.15}
+.mbox i{font-style:normal;font-size:.6rem;color:var(--mut);display:block}
+
+/* Blueprint Grid for Card 1 */
+.bp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bp-box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:9px;padding:5px 8px;font-size:.77rem}
+.bp-box small{display:block;font-size:.62rem;font-weight:800;color:var(--mut);text-transform:uppercase}
+.bp-box b{font-size:.83rem;color:var(--p)}
+.fert-strip{background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;padding:6px 9px;font-size:.77rem}
+.fert-row{display:flex;justify-content:space-between;align-items:center;padding:2.5px 0;border-bottom:1px dashed #fcd34d;gap:6px}
+.fert-row:last-child{border-bottom:none}
+
+/* Bottom Footer Dock */
+.cdock{background:#f8fafc;border-top:1px solid var(--bdr);padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:5px;flex-shrink:0}
+.dock-meta{font-size:.68rem;font-weight:800;color:var(--mut);display:flex;align-items:center;gap:4px;min-width:0}
+.phi-tag{background:var(--blu-bg);color:var(--blu);padding:2px 6px;border-radius:5px;border:1px solid #bfdbfe;white-space:nowrap}
+.dock-btns{display:flex;gap:4px;align-items:center;flex-shrink:0}
+.dbtn{border:1px solid #cbd5e1;background:#fff;color:var(--txt);font-size:.71rem;font-weight:800;padding:5px 8px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.dbtn.bm-on{background:#fef08a;color:#713f12;border-color:#eab308}
+.dbtn.share{background:#16a34a;color:#fff;border-color:#15803d}
+.dbtn.nxt{background:#0f172a;color:#fff;border-color:#0f172a}
+
+/* Right-Edge Progress Dots */
+.rail{position:absolute;right:3px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;z-index:20}
+.rdot{width:5px;height:5px;border-radius:99px;background:rgba(255,255,255,.35);transition:.2s;cursor:pointer;border:none;padding:0}
+.rdot.on{height:18px;background:#22c55e}
+
+/* Toast Notification */
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;border:1px solid #22c55e;padding:8px 14px;border-radius:999px;font-size:.77rem;font-weight:800;z-index:98;box-shadow:0 6px 20px rgba(0,0,0,.35);display:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{display:block}
+
+/* Slide-Over Bottom Sheets */
+.sheet-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.72);z-index:60;display:none;justify-content:center;align-items:flex-end}
+.sheet-backdrop.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px;max-height:86vh;overflow-y:auto;animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:translateY(0);opacity:1}}
+.sheet-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.sheet-hdr h3{font-size:1rem;font-weight:900;color:var(--p)}
+.close-x{background:#e2e8f0;border:none;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer;font-size:.9rem;flex-shrink:0}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.form-full{grid-column:1/-1}
+.form-grid label{display:block;font-size:.69rem;font-weight:800;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.form-grid select,.form-grid input,.form-grid textarea{width:100%;padding:9px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:.88rem;font-weight:700;background:#fff;color:var(--txt)}
+.form-grid textarea{font-weight:600;resize:vertical;min-height:66px}
+
+.belts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.belt{background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 10px;border-radius:999px;font-size:.75rem;font-weight:800;cursor:pointer}
+.belt.on{background:var(--p);color:#fff;border-color:var(--p)}
+
+.s-input{width:100%;padding:10px 12px;border:1.5px solid #94a3b8;border-radius:11px;font-size:.9rem;font-weight:600;margin-bottom:10px}
+.s-list{display:grid;gap:7px}
+.s-item{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:9px 11px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.s-item:hover{border-color:var(--p);background:#f0fdf4}
+.s-item small{display:block;font-size:.72rem;color:#1e3a8a;font-weight:700;margin-top:2px}
+
+/* Share Sheet Grid */
+.share-preview{background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:10px 12px;font-size:.77rem;color:#14532d;margin-bottom:12px;white-space:pre-line;max-height:150px;overflow-y:auto}
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sh-opt{border:1.5px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:11px 10px;font-size:.81rem;font-weight:800;color:var(--txt);cursor:pointer;display:flex;align-items:center;gap:8px;text-decoration:none}
+.sh-opt:hover{border-color:var(--p);background:#f0fdf4}
+.sh-opt.primary{background:#16a34a;color:#fff;border-color:#15803d}
+.sh-opt.native{background:#0f172a;color:#fff;border-color:#0f172a}
+.sh-opt span.si{font-size:1.2rem}
+
+/* Bookmark Row */
+.bm-row{background:#f8fafc;border:1px solid #cbd5e1;border-radius:11px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bm-info{flex:1;cursor:pointer;min-width:0}
+.bm-info strong{display:block;font-size:.85rem;color:var(--txt)}
+.bm-info small{display:block;font-size:.72rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bm-del{background:#fee2e2;color:#991b1b;border:1px solid #fecaca;border-radius:8px;padding:5px 9px;font-size:.75rem;font-weight:900;cursor:pointer;flex-shrink:0}
+
+/* Dealer Co-Brand Box */
+.url-out{background:#f8fafc;border:1.5px dashed #16a34a;border-radius:10px;padding:9px 10px;font-size:.75rem;word-break:break-all;color:#14532d;font-weight:700;margin-bottom:10px}
+
+/* Fullscreen Photo Zoom Lightbox */
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.94);z-index:90;display:none;flex-direction:column;justify-content:center;align-items:center;padding:14px}
+.modal.open{display:flex}
+.modal img{max-width:100%;max-height:78vh;border-radius:12px;border:2px solid #fff;object-fit:contain}
+.modal-cap{color:#fff;margin-top:10px;font-size:.88rem;font-weight:700;text-align:center}
+.modal-close{position:absolute;top:14px;right:14px;background:#fff;color:#000;border:none;border-radius:99px;padding:6px 14px;font-weight:900;cursor:pointer}
+
+.svg-hero{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  .app{height:auto;max-width:100%;box-shadow:none;background:#fff}
+  .topbar,.crop-bar,.rail,.flip-rig,.cdock{display:none!important}
+  .stage-wrap{overflow:visible;perspective:none}
+  .slide{position:relative!important;visibility:visible!important;height:auto!important;page-break-inside:avoid;margin-bottom:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Slim Top Bar -->
+  <header class="topbar">
+    <div class="brand" onclick="selectCrop(cropId)" title="Fasal Panna Home">
+      <span class="brand-tag">PANNA</span>
+      <span id="appTitle">Fasal Panna</span>
+      <span class="net-dot" id="netDot" title="Offline Ready"></span>
+    </div>
+    <div class="top-actions">
+      <button class="tbtn install-pill" id="installTopBtn" onclick="triggerInstall()">📲 <span id="lblInstall">App</span></button>
+      <button class="tbtn bm-pill" id="bmTopBtn" onclick="openSheet('bmSheet')" title="Saved Pages">🔖 <span id="bmCount">0</span></button>
+      <button class="tbtn" onclick="openSheet('searchSheet')" title="Search Pest or Brand">🔍 <span id="lblFind">Brands</span></button>
+      <button class="tbtn ask-pill" onclick="openSheet('feedbackSheet')" title="Report Unlisted Crop Issue or Partner">💬 <span id="lblAsk">Ask</span></button>
+      <button class="tbtn setup-pill" onclick="openSheet('setupSheet')" id="setupSummary">⚙️ Jaipur • 1 Ac</button>
+      <button class="tbtn lang-pill" onclick="toggleLang()" id="langBtn">हिंदी</button>
+    </div>
+  </header>
+
+  <!-- Co-Branded Partner Counter Strip (Activates via ?shop=... or District Partner config) -->
+  <div class="partner-bar" id="partnerBar">
+    <div class="partner-name" id="partnerText">🏪 Licensed Agri Counter</div>
+    <div class="partner-btns">
+      <a class="p-cta" id="partnerCta" target="_blank" rel="noopener" href="#">💬 Check Stock</a>
+      <button class="p-clear" id="partnerClearBtn" onclick="clearUrlPartner()" title="Hide partner banner">×</button>
+    </div>
+  </div>
+
+  <!-- 1-Tap Saved + 8-Crop Spaces Bar -->
+  <nav class="crop-bar" id="cropBar"></nav>
+
+  <!-- 3D Flip Stage (or Vertical Snap Deck) -->
+  <main class="stage-wrap" id="stageWrap" onscroll="onSnapScroll()">
+    <div id="slidesHost"></div>
+    <div class="flip-rig" id="flipRig">
+      <div class="half-static top" id="rigStaticTop"><div class="half-inner" id="rigTopInner"></div><div class="shade-layer" id="shadeTop"></div></div>
+      <div class="half-static bot" id="rigStaticBot"><div class="half-inner" id="rigBotInner"></div><div class="shade-layer" id="shadeBot"></div></div>
+      <div class="flip-leaf from-bot" id="rigLeaf">
+        <div class="leaf-face front"><div class="half-inner" id="leafFrontInner"></div><div class="shade-layer" id="shadeFront"></div></div>
+        <div class="leaf-face back"><div class="half-inner" id="leafBackInner"></div><div class="shade-layer" id="shadeBack"></div></div>
+      </div>
+      <div class="crease-line"></div>
+    </div>
+  </main>
+
+  <!-- Progress Dots Rail -->
+  <div class="rail" id="rail"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 1. Saved Bookmarks Drawer -->
+<div class="sheet-backdrop" id="bmSheet" onclick="if(event.target===this)closeSheets()">
+  <div class="sheet">
+    <div class="sheet-hdr">
+      <h3 id="shBmTitle">🔖 Saved Fasal Panna Pages</h3>
+      <button class="close-x" onclick="closeSheets()">✕</button>
+    </div>
+    <div id="bmToolbar" style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap"></div>
+    <div class="s-list" id="bmList"></div>
+  </div>
+</div>
+
+<!-- 2. Multi-Channel Share Sheet -->
+<div class="sheet-backdrop" id="shareSheet" onclick="if(event.target===this)closeSheets()">
+  <div class="sheet">
+    <div class="sheet-hdr">
+      <h3 id="shShareTitle">📤 Share Fasal Panna Page</h3>
+      <button class="close-x" onclick="closeSheets()">✕</button>
+    </div>
+    <div class="share-preview" id="sharePreviewBox"></div>
+    <div class="share-grid">
+      <button class="sh-opt native" onclick="shareViaSystem()">
+        <span class="si">📱</span>
+        <div><div id="lblSysShare">Share via Apps</div><small style="opacity:.75;font-weight:600">Android / iOS</small></div>
+      </button>
+      <a class="sh-opt primary" id="waDirectLink" target="_blank" rel="noopener" href="#">
+        <span class="si">💬</span>
+        <div><div>WhatsApp</div><small style="opacity:.85;font-weight:600">Send Panna</small></div>
+      </a>
+      <button class="sh-opt" onclick="copyCardLink()">
+        <span class="si">🔗</span>
+        <div><div id="lblCopyLink">Copy Page Link</div><small style="color:var(--mut);font-weight:600">Opens exact page</small></div>
+      </button>
+      <button class="sh-opt" onclick="shareVisualCardPng()">
+        <span class="si">🖼️</span>
+        <div><div id="lblShareImg">Visual Panna (PNG)</div><small style="color:var(--mut);font-weight:600">Co-branded image</small></div>
+      </button>
+    </div>
+    <button class="dbtn" style="width:100%;justify-content:center;padding:10px" onclick="copyFullText()">📋 <span id="lblCopyTxt">Copy Full Prescription Text</span></button>
+  </div>
+</div>
+
+<!-- 3. Zero-Backend Farmer Symptom Feedback & Counter Partnership Sheet -->
+<div class="sheet-backdrop" id="feedbackSheet" onclick="if(event.target===this)closeSheets()">
+  <div class="sheet">
+    <div class="sheet-hdr">
+      <h3 id="shFbTitle">💬 Ask Crop Query / Suggest a Panna</h3>
+      <button class="close-x" onclick="closeSheets()">✕</button>
+    </div>
+    <p style="font-size:.79rem;color:var(--mut);margin-bottom:10px" id="fbDesc">
+      Can't find your crop symptom, want a new Rajasthan crop added, or run a licensed Krishi Seva Kendra? Send your field note directly.
+    </p>
+    <div class="form-grid">
+      <div>
+        <label id="lFbType">Topic</label>
+        <select id="fbType">
+          <option value="Symptom / Unlisted Pest">🐛 Unlisted Pest / Disease</option>
+          <option value="New Crop Request">🌱 Request New Crop Panna</option>
+          <option value="Dose / Brand Check">💊 Dose or Brand Clarification</option>
+          <option value="Dealer Co-Branding Inquiry">🏪 Agri-Counter Co-Branding</option>
+        </select>
+      </div>
+      <div>
+        <label id="lFbVillage">Tehsil / Village (Optional)</label>
+        <input type="text" id="fbVillage" placeholder="e.g. Chomu, Sikar, Baran">
+      </div>
+      <div class="form-full">
+        <label id="lFbNote">Field Symptom or Message</label>
+        <textarea id="fbNote" placeholder="Describe what you see on leaves/pods/roots, crop age (days), or your counter name..."></textarea>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      <button class="dbtn share" style="justify-content:center;padding:11px" onclick="sendFeedbackWhatsApp()">💬 WhatsApp Desk</button>
+      <button class="dbtn nxt" style="justify-content:center;padding:11px" onclick="sendFeedbackGitHub()">📝 GitHub Community</button>
+    </div>
+    <button class="dbtn bm-on" style="width:100%;justify-content:center;padding:9px" onclick="closeSheets();openSheet('dealerSheet')">🏪 Are you an Agri-Input Dealer? Create Co-Branded Link →</button>
+  </div>
+</div>
+
+<!-- 4. Dealer / FPO Co-Branding Link Generator Sheet (Monetisation Tool) -->
+<div class="sheet-backdrop" id="dealerSheet" onclick="if(event.target===this)closeSheets()">
+  <div class="sheet">
+    <div class="sheet-hdr">
+      <h3>🏪 Counter Co-Branding Link Builder</h3>
+      <button class="close-x" onclick="closeSheets()">✕</button>
+    </div>
+    <p style="font-size:.78rem;color:var(--mut);margin-bottom:10px">
+      Generate a custom <strong>Fasal Panna</strong> link for any licensed Krishi Seva Kendra or FPO. Every card and Visual PNG Slip shared from that link automatically stamps their shop name &amp; WhatsApp inquiry button.
+    </p>
+    <div class="form-grid">
+      <div class="form-full">
+        <label>Shop / FPO Name</label>
+        <input type="text" id="dlShop" placeholder="e.g. Shree Shyam Krishi Kendra" oninput="updateDealerLinkPreview()">
+      </div>
+      <div>
+        <label>WhatsApp Mobile (10-digit)</label>
+        <input type="tel" id="dlPhone" placeholder="e.g. 9829012345" maxlength="13" oninput="updateDealerLinkPreview()">
+      </div>
+      <div>
+        <label>Tehsil / Mandi</label>
+        <input type="text" id="dlLoc" placeholder="e.g. Chomu, Jaipur" oninput="updateDealerLinkPreview()">
+      </div>
+    </div>
+    <div class="url-out" id="dlUrlPreview">Enter shop name above to generate co-branded URL...</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+      <button class="dbtn nxt" style="justify-content:center;padding:10px" onclick="copyDealerUrl()">🔗 Copy Shop Link</button>
+      <button class="dbtn bm-on" style="justify-content:center;padding:10px" onclick="previewDealerLive()">👁️ Test Live on App</button>
+    </div>
+    <button class="dbtn share" style="width:100%;justify-content:center;padding:10px" onclick="pitchDealerWhatsApp()">📲 Send Pitch + Live Demo Link on WhatsApp</button>
+  </div>
+</div>
+
+<!-- 5. Farm, District, Animation & Offline PWA Sheet -->
+<div class="sheet-backdrop" id="setupSheet" onclick="if(event.target===this)closeSheets()">
+  <div class="sheet">
+    <div class="sheet-hdr">
+      <h3 id="shSetupTitle">⚙️ Farm, Swipe Effect &amp; Offline App</h3>
+      <button class="close-x" onclick="closeSheets()">✕</button>
+    </div>
+    <div class="belts">
+      <button class="belt on" id="b-all" onclick="setBelt('all')">All (41)</button>
+      <button class="belt" id="b-ms" onclick="setBelt('ms')">🏜️ Marwar &amp; Shekhawati</button>
+      <button class="belt" id="b-hm" onclick="setBelt('hm')">🌿 Hadoti &amp; Mewar</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-full">
+        <label id="lDist">District (Rajasthan)</label>
+        <select id="dist" onchange="saveAndRebuild()"></select>
+      </div>
+      <div>
+        <label id="lArea">Field Size</label>
+        <input type="number" id="area" value="1" min="0.25" step="0.25" oninput="saveAndRebuild()">
+      </div>
+      <div>
+        <label id="lUnit">Land Unit</label>
+        <select id="unit" onchange="saveAndRebuild()">
+          <option value="1">Acre</option>
+          <option value="0.625">Pucca Bigha</option>
+          <option value="0.4">Kaccha Bigha</option>
+          <option value="2.471">Hectare</option>
+        </select>
+      </div>
+      <div>
+        <label id="lTank">Spray Tank</label>
+        <select id="tank" onchange="saveAndRebuild()">
+          <option value="15">15 L Knapsack</option>
+          <option value="16">16 L Battery Pump</option>
+          <option value="20">20 L Pump</option>
+          <option value="500">500 L Tractor Tank</option>
+        </select>
+      </div>
+      <div>
+        <label id="lAnim">Page Transition</label>
+        <select id="flipModeSel" onchange="setFlipMode(this.value)">
+          <option value="flip3d">📖 3D Panna Page Flip</option>
+          <option value="snap">↕️ Smooth Snap Scroll</option>
+        </select>
+      </div>
+      <div class="form-full">
+        <label>Tools, Co-Branding &amp; Helpline</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="dbtn" style="flex:1;justify-content:center;padding:9px 6px;background:#dcfce7;border-color:#16a34a;color:#14532d" onclick="triggerInstall()">📲 Install App</button>
+          <button class="dbtn" style="flex:1;justify-content:center;padding:9px 6px;background:#fef9c3;border-color:#eab308" onclick="closeSheets();openSheet('dealerSheet')">🏪 Dealer Link</button>
+          <button class="dbtn" style="flex:1;justify-content:center;padding:9px 6px" onclick="toggleSun()">☀️ Contrast</button>
+          <a class="dbtn" style="flex:1;justify-content:center;padding:9px 6px;background:#fef08a" href="tel:18001801551">📞 1551</a>
+        </div>
+      </div>
+    </div>
+    <div id="zoneNote" style="font-size:.78rem;color:var(--mut);background:#f8fafc;padding:8px 10px;border-radius:9px;border:1px solid #e2e8f0;margin-bottom:10px"></div>
+    <button class="dbtn share" style="width:100%;justify-content:center;padding:11px;font-size:.88rem" onclick="closeSheets()">✓ Apply &amp; Return to Pages</button>
+  </div>
+</div>
+
+<!-- 6. Quick Brand, Molecule & Symptom Jump Sheet -->
+<div class="sheet-backdrop" id="searchSheet" onclick="if(event.target===this)closeSheets()">
+  <div class="sheet">
+    <div class="sheet-hdr">
+      <h3 id="shSearchTitle">🔍 Jump to Brand, Pest or Disease</h3>
+      <button class="close-x" onclick="closeSheets()">✕</button>
+    </div>
+    <input type="text" class="s-input" id="qInput" placeholder="Type Coragen, Nativo, Tilt, Actara, Score, rust, फली, माहू..." oninput="renderSearchList()">
+    <div class="s-list" id="searchList"></div>
+  </div>
+</div>
+
+<!-- Photo Zoom Modal -->
+<div class="modal" id="imgModal" onclick="closeModal()">
+  <button class="modal-close" onclick="closeModal()">✕ Close</button>
+  <img id="modalPic" src="" alt="">
+  <div class="modal-cap" id="modalCap"></div>
+</div>
+
+<script>
+/* =======================================================================
+   FASAL PANNA — OWNER & MONETISATION CONFIGURATION (Edit anytime on GitHub)
+   ======================================================================= */
+const APP_CONFIG = {
+  appNameEn: "Fasal Panna",
+  appNameHi: "फ़सल पन्ना",
+  /* Optional: Add your 10-digit WhatsApp Business number with 91 prefix (e.g. "919829000000")
+     so farmer symptom reports & dealer inquiries land directly in your WhatsApp inbox */
+  ownerWhatsApp: "",
+  /* Your public GitHub repo slug for community symptom/crop requests */
+  githubRepo: "Shubh178/fasal-panna",
+  /* Optional Paid District Counter Listings (Revenue Stream #1):
+     Example: "Jaipur": { shop: "Shree Agro Kendra", phone: "919829000000", loc: "Chomu, Jaipur" } */
+  districtPartners: {}
+};
+
+const ASSET_VERSION = "2026-12-18-v7";
+
+const ZONES = {
+  IA:  {n:"I-A Arid West",r:"200–370 mm",soil:"Desert Sandy",c:["bajra","guar","mustard","wheat"]},
+  IB:  {n:"I-B Canal NW",r:"100–350 mm",soil:"Alluvial",c:["wheat","mustard","gram","guar"]},
+  IC:  {n:"I-C Hyper-Arid",r:"100–350 mm",soil:"Aeolian Sandy",c:["bajra","guar","groundnut","gram","wheat"]},
+  IIA: {n:"II-A Shekhawati",r:"300–500 mm",soil:"Sandy Loam",c:["bajra","groundnut","guar","mustard","wheat"]},
+  IIB: {n:"II-B Luni Basin",r:"300–500 mm",soil:"Red Desertic",c:["bajra","guar","mustard","wheat"]},
+  IIIA:{n:"III-A Semi-Arid East",r:"500–700 mm",soil:"Loam",c:["bajra","groundnut","wheat","mustard","gram"]},
+  IIIB:{n:"III-B Flood-Prone East",r:"500–700 mm",soil:"Alluvial Loam",c:["mustard","wheat","maize","gram"]},
+  IVA: {n:"IV-A Mewar Sub-Humid",r:"500–900 mm",soil:"Red-Yellow Loam",c:["maize","soybean","wheat","gram"]},
+  IVB: {n:"IV-B Humid South",r:"700–1000 mm",soil:"Medium Black",c:["maize","soybean","wheat","gram"]},
+  V:   {n:"V Hadoti Clay",r:"650–1000 mm",soil:"Black Vertisol",c:["soybean","maize","mustard","wheat","gram"]}
+};
+
+const DISTRICTS = [
+  {en:"Ajmer",hi:"अजमेर",z:"IIIA",b:"other"},{en:"Alwar",hi:"अलवर",z:"IIIB",b:"other"},{en:"Balotra",hi:"बालोतरा",z:"IA",b:"ms"},
+  {en:"Banswara",hi:"बांसवाड़ा",z:"IVB",b:"hm"},{en:"Baran",hi:"बारां",z:"V",b:"hm"},{en:"Barmer",hi:"बाड़मेर",z:"IA",b:"ms"},
+  {en:"Beawar",hi:"ब्यावर",z:"IIIA",b:"other"},{en:"Bharatpur",hi:"भरतपुर",z:"IIIB",b:"other"},{en:"Bhilwara",hi:"भीलवाड़ा",z:"IVA",b:"hm"},
+  {en:"Bikaner",hi:"बीकानेर",z:"IC",b:"ms"},{en:"Bundi",hi:"बूंदी",z:"V",b:"hm"},{en:"Chittorgarh",hi:"चित्तौड़गढ़",z:"IVA",b:"hm"},
+  {en:"Churu",hi:"चूरू",z:"IC",b:"ms"},{en:"Dausa",hi:"दौसा",z:"IIIA",b:"other"},{en:"Deeg",hi:"डीग",z:"IIIB",b:"other"},
+  {en:"Dholpur",hi:"धौलपुर",z:"IIIB",b:"other"},{en:"Didwana-Kuchaman",hi:"डीडवाना-कुचामन",z:"IIA",b:"ms"},{en:"Dungarpur",hi:"डूंगरपुर",z:"IVB",b:"hm"},
+  {en:"Hanumangarh",hi:"हनुमानगढ़",z:"IB",b:"other"},{en:"Jaipur",hi:"जयपुर",z:"IIIA",b:"other"},{en:"Jaisalmer",hi:"जैसलमेर",z:"IC",b:"ms"},
+  {en:"Jalore",hi:"जालोर",z:"IIB",b:"ms"},{en:"Jhalawar",hi:"झालावाड़",z:"V",b:"hm"},{en:"Jhunjhunu",hi:"झुंझुनू",z:"IIA",b:"ms"},
+  {en:"Jodhpur",hi:"जोधपुर",z:"IA",b:"ms"},{en:"Karauli",hi:"करौली",z:"IIIB",b:"other"},{en:"Khairthal-Tijara",hi:"खैरथल-तिजारा",z:"IIIB",b:"other"},
+  {en:"Kota",hi:"कोटा",z:"V",b:"hm"},{en:"Kotputli-Behror",hi:"कोटपूतली-बहरोड़",z:"IIIB",b:"other"},{en:"Nagaur",hi:"नागौर",z:"IIA",b:"ms"},
+  {en:"Pali",hi:"पाली",z:"IIB",b:"ms"},{en:"Phalodi",hi:"फलौदी",z:"IA",b:"ms"},{en:"Pratapgarh",hi:"प्रतापगढ़",z:"IVB",b:"hm"},
+  {en:"Rajsamand",hi:"राजसमंद",z:"IVA",b:"hm"},{en:"Salumbar",hi:"सलूंबर",z:"IVA",b:"hm"},{en:"Sawai Madhopur",hi:"सवाई माधोपुर",z:"IIIB",b:"other"},
+  {en:"Sikar",hi:"सीकर",z:"IIA",b:"ms"},{en:"Sirohi",hi:"सिरोही",z:"IIB",b:"ms"},{en:"Sri Ganganagar",hi:"श्रीगंगानगर",z:"IB",b:"other"},
+  {en:"Tonk",hi:"टोंक",z:"IIIA",b:"other"},{en:"Udaipur",hi:"उदयपुर",z:"IVA",b:"hm"}
+];
+
+const CROPS = [
+  {
+    id:"gram",icon:"🟡",season:"Rabi",name:{en:"Gram",hi:"चना"},
+    info:{
+      win:"15 Oct – 15 Nov",seed:28,spc:"30 × 10 cm",var:"GNG-1581, GNG-2171, CSJ-515",yld:"6–10 Q/ac",
+      treat:{en:"Carboxin+Thiram 2.5g/kg [Vitavax Power] or Trichoderma 10g/kg [Bioderma] + Rhizobium",hi:"कार्बोक्सिन+थायरम 2.5g/kg [Vitavax Power] या ट्राइकोडर्मा 10g/kg + राइजोबियम"}
+    },
+    ferts:[
+      {n:{en:"DAP (18:46:0)",hi:"डी.ए.पी."},kg:35,bag:50,w:{en:"Basal drill at sowing",hi:"बुवाई पर"}},
+      {n:{en:"Gypsum / S",hi:"जिप्सम"},kg:80,bag:50,w:{en:"Pre-sowing basal",hi:"बुवाई पूर्व"}}
+    ],
+    cards:[
+      {
+        id:"gram_wilt",kind:"disease",stg:"15–85 DAS",organ:"root",organLbl:{en:"Taproot",hi:"मुख्य जड़"},phi:"Seed/Soil",
+        assetBase:"gram-wilt",t:{en:"Fusarium Wilt & Root Rot",hi:"उकठा (विल्ट) व जड़ सड़न"},
+        sym:{en:"Sudden patchy drooping & drying; split taproot shows dark brown-black internal xylem streak. ETL: Rogue & spot-drench initial patch.",hi:"टुकड़ों में पौधों का अचानक सूखना; जड़ चीरने पर अंदर काली-भूरी धारी। शुरुआती पैच पर तुरंत ड्रेंचिंग करें।"},
+        ipm:{en:"May deep ploughing; avoid hot Oct sowing (>25°C); mix 2 kg Trichoderma in 100 kg moist FYM along furrows.",hi:"मई की गहरी जुताई; >25°C में अगेती बुवाई से बचें; 2 किग्रा ट्राइकोडर्मा गोबर खाद में दें।"},
+        look:{en:"Not Collar Rot (white mycelium at soil line) or Termites (chewed root bark).",hi:"कॉलर रॉट (सफेद फफूंद) या दीमक (कटी जड़) से अलग।"},
+        meds:[
+          {tech:"Carbendazim 12% + Mancozeb 63% WP",grp:"FRAC 1+M03",acre:500,unit:"g",water:200,brands:["Saaf (UPL)","Sixer (Dhanuka)","Companion (Indofil)"]},
+          {tech:"Trichoderma viride 1.5% WP (FYM mix)",grp:"Bio-IPM",acre:2000,unit:"g",water:0,brands:["Bioderma (IPL)","Eco-Fit","Nisarga"]}
+        ]
+      },
+      {
+        id:"gram_pod_borer",kind:"pest",stg:"50–95 DAS",organ:"pod",organLbl:{en:"Green Pods",hi:"हरी फलियां"},phi:"11–14d",
+        assetBase:"gram-pod-borer",t:{en:"Gram Pod Borer (Helicoverpa)",hi:"चना फली छेदक (इल्ली)"},
+        sym:{en:"Clean round bore holes on pods with larva head inside & hollowed seeds. ETL: 1–2 larvae/m row or 5 moths/trap.",hi:"हरी फलियों में गोल छेद व खोखले दाने। स्प्रे सीमा (ETL): 1–2 इल्ली/मीटर या 5 पतंगे/ट्रैप।"},
+        ipm:{en:"Nipping at 35 DAS; 20 T-bird perches + 5 Helilure traps/ac; spray Azadirachtin 1500ppm (Nimbecidine) or HaNPV at bloom.",hi:"35 दिन पर कोंपल तुड़ाई; 20 पक्षी अड्डे + 5 फेरोमोन ट्रैप; फूल पर नीम तेल 1500ppm या HaNPV।"},
+        look:{en:"Not Spodoptera (ragged leaf chewing without clean circular pod holes).",hi:"स्पॉडोप्टेरा (केवल पत्ती कटाव, गोल फली छेद नहीं) से अलग।"},
+        meds:[
+          {tech:"Chlorantraniliprole 18.5% SC",grp:"IRAC 28",acre:50,unit:"ml",water:200,brands:["Coragen (FMC)","Voliam (Syngenta)","Cover (Dhanuka)","Shenzi (UPL)"]},
+          {tech:"Emamectin Benzoate 5% SG",grp:"IRAC 6",acre:90,unit:"g",water:200,brands:["Proclaim (Syngenta)","EM-1 (Dhanuka)","Xplode (IIL)"]},
+          {tech:"Indoxacarb 14.5% SC",grp:"IRAC 22A",acre:160,unit:"ml",water:200,brands:["Avaunt (FMC)","Fego (UPL)"]}
+        ]
+      }
+    ]
+  },
+  {
+    id:"wheat",icon:"🌾",season:"Rabi",name:{en:"Wheat",hi:"गेहूं"},
+    info:{
+      win:"1 Nov – 25 Nov",seed:40,spc:"20–22.5 cm",var:"DBW-187, DBW-222, HD-3086, Raj-4079",yld:"16–22 Q/ac",
+      treat:{en:"Tebuconazole 2% DS 1.5g/kg [Raxil Easy] + Fipronil 5% SC 5ml/kg [Regent] for termites",hi:"टेबुकोनाज़ोल 1.5g/kg [Raxil Easy] + दीमक हेतु फिप्रोनिल 5ml/kg [Regent]"}
+    },
+    ferts:[
+      {n:{en:"DAP + Zinc 33%",hi:"DAP + जिंक"},kg:55,bag:50,w:{en:"50kg DAP + 5kg Zn basal (separate)",hi:"50kg DAP + 5kg जिंक बुवाई पर"}},
+      {n:{en:"Urea (2 Splits)",hi:"यूरिया (2 किस्त)"},kg:90,bag:45,w:{en:"Half at 21d (CRI) + half at 42d",hi:"21 दिन व 42 दिन सिंचाई पर"}}
+    ],
+    cards:[
+      {
+        id:"wheat_termite",kind:"pest",stg:"20–80 DAS",organ:"root",organLbl:{en:"Roots & Crown",hi:"जड़ व तना"},phi:"21d",
+        assetBase:"",t:{en:"Termites (Deemak) & Foliar Aphids",hi:"दीमक व माहू प्रकोप"},
+        sym:{en:"Patchy drying tillers pull out easily showing severed roots & mud galleries. ETL: First drying patch or >12 aphids/ear.",hi:"टुकड़ों में सूखते पौधे खींचने पर कटी जड़ व मिट्टी दिखती है। सीमा: पहला सूखा पैच या >12 माहू/बाली।"},
+        ipm:{en:"Use only well-rotted FYM (raw dung attracts termites); pre-sowing Regent/Cruiser seed coat cuts soil chemical need.",hi:"कच्चा गोबर न डालें; बुवाई पूर्व Regent/Cruiser बीज उपचार सबसे सस्ता व प्रभावी।"},
+        look:{en:"Not water stress (roots stay intact without soil tunnels).",hi:"सूखा तनाव में जड़ें कटी नहीं होतीं।"},
+        meds:[
+          {tech:"Chlorpyrifos 20% EC (Sand/Irrigation)",grp:"IRAC 1B",acre:1500,unit:"ml",water:0,brands:["Dursban (Corteva)","Dhanvan-20 (Dhanuka)","Tricel (Sumitomo)"]},
+          {tech:"Thiamethoxam 25% WG (Foliar Aphids)",grp:"IRAC 4A",acre:40,unit:"g",water:180,brands:["Actara (Syngenta)","Areva (Dhanuka)","Maxima (PI)"]}
+        ]
+      },
+      {
+        id:"wheat_yellow_rust",kind:"disease",stg:"50–90 DAS",organ:"leaf",organLbl:{en:"Flag Leaf",hi:"झंडा पत्ती"},phi:"30d",
+        assetBase:"wheat-yellow-rust",t:{en:"Yellow / Stripe Rust",hi:"पीला रतुआ (येलो रस्ट)"},
+        sym:{en:"Yellow powdery stripes parallel to leaf veins that rub off onto fingers. ETL: Prompt spray at initial border patch.",hi:"नसों के समानांतर पीली पाउडर धारियां जो उंगली पर लगती हैं। पहला पैच दिखते ही तुरंत स्प्रे करें।"},
+        ipm:{en:"Grow DBW-187 / HD-3086; avoid excess late Urea; scout shady canal/tree borders every 5 days in Jan–Feb fog.",hi:"रोधी किस्में बोएं; जनवरी-फरवरी कोहरे में पेड़ों की छांव वाले किनारे हर 5 दिन जांचें।"},
+        look:{en:"Not N/S deficiency (uniform pale yellow leaf, no rubbing powder).",hi:"पोषक कमी में उंगली पर पीला पाउडर नहीं लगता।"},
+        meds:[
+          {tech:"Propiconazole 25% EC",grp:"FRAC 3",acre:200,unit:"ml",water:200,brands:["Tilt (Crystal/Syngenta)","Zerox (Dhanuka)","Bumper (Adama)"]},
+          {tech:"Tebuconazole 50% + Trifloxystrobin 25% WG",grp:"FRAC 3+11",acre:120,unit:"g",water:200,brands:["Nativo (Bayer)","Tivona"]},
+          {tech:"Tebuconazole 25.9% EC",grp:"FRAC 3",acre:200,unit:"ml",water:200,brands:["Folicur (Bayer)","Orius (Adama)"]}
+        ]
+      }
+    ]
+  },
+  {
+    id:"mustard",icon:"🌼",season:"Rabi",name:{en:"Mustard",hi:"सरसों"},
+    info:{
+      win:"10 Oct – 25 Oct",seed:1.5,spc:"30–45 × 12 cm",var:"RH-749, RH-725, Giriraj",yld:"7–11 Q/ac",
+      treat:{en:"Metalaxyl 35% WS 6g/kg [Metal-D] + Imidacloprid 70% WS 5g/kg [Gaucho]",hi:"मेटालैक्सिल 6g/kg [Metal-D] + इमिडाक्लोप्रिड 5g/kg [Gaucho]"}
+    },
+    ferts:[
+      {n:{en:"SSP (16%P, 11%S)",hi:"एस.एस.पी."},kg:100,bag:50,w:{en:"Basal for oil % (or 35kg DAP+10kg S)",hi:"तेल % हेतु बुवाई पर"}},
+      {n:{en:"Urea",hi:"यूरिया"},kg:45,bag:45,w:{en:"At 1st irrigation (30–35 DAS)",hi:"पहली सिंचाई (30–35 दिन)"}}
+    ],
+    cards:[
+      {
+        id:"mustard_white_rust",kind:"disease",stg:"40–85 DAS",organ:"leaf",organLbl:{en:"Leaf Underside",hi:"पत्ती निचली सतह"},phi:"25d",
+        assetBase:"mustard-white-rust",t:{en:"White Rust & Alternaria Blight",hi:"सफेद रतुआ व अल्टरनेरिया झुलसा"},
+        sym:{en:"Chalky white blisters under leaves, twisted floral 'stagheads' & dark concentric pod spots. ETL: First lower-leaf pustules in fog.",hi:"पत्ती के नीचे सफेद फफोले, फूली विकृत टहनी (स्टैगहेड) व काले गोल धब्बे। कोहरे में पहले फफोले पर स्प्रे।"},
+        ipm:{en:"Thin plants to 12–15 cm for airflow; clip and bury swollen floral stagheads before spores drop.",hi:"हवा-धूप हेतु पौधों की थिनिंग करें व विकृत स्टैगहेड टहनियां काटकर दबाएं।"},
+        look:{en:"Not Powdery Mildew (dry floury dust on upper surface, not raised blisters below).",hi:"छाछ्या से अलग (उसमें ऊपरी सतह पर आटे जैसा पाउडर होता है)।"},
+        meds:[
+          {tech:"Metalaxyl 8% + Mancozeb 64% WP",grp:"FRAC 4+M03",acre:500,unit:"g",water:200,brands:["Ridomil Gold (Syngenta)","Matco (Indofil)","Unilax (UPL)"]},
+          {tech:"Mancozeb 75% WP",grp:"FRAC M03",acre:600,unit:"g",water:200,brands:["Indofil M-45","Dhanuka M-45","Dithane M-45"]}
+        ]
+      },
+      {
+        id:"mustard_aphid",kind:"pest",stg:"50–85 DAS",organ:"pod",organLbl:{en:"Flower Twig",hi:"फूल टहनी"},phi:"21–35d",
+        assetBase:"mustard-aphid",t:{en:"Mustard Aphid (Chepa) & Painted Bug",hi:"माहू (चेपा) व पेंटेड बग"},
+        sym:{en:"Dense greenish-grey soft aphids coating shoots/pods with sticky honeydew. ETL: 20–25 aphids/10cm twig or >20% plants.",hi:"कलियों व फलियों पर माहू का घना जमाव व चिपचिपापन। सीमा: 20–25 माहू/10 सेमी टहनी।"},
+        ipm:{en:"Mid-Oct sowing escapes peak wave; 12 yellow sticky traps/ac; spray after 3:30 PM to protect honeybees & ladybirds.",hi:"अक्टूबर मध्य बुवाई; 12 पीले ट्रैप/एकड़; मधुमक्खी सुरक्षा हेतु शाम 3:30 बजे बाद ही स्प्रे करें।"},
+        look:{en:"Not frost burn (blackened pods without live aphid clusters).",hi:"पाला नुकसान में जीवित माहू कॉलोनी नहीं होती।"},
+        meds:[
+          {tech:"Thiamethoxam 25% WG",grp:"IRAC 4A",acre:40,unit:"g",water:180,brands:["Actara (Syngenta)","Areva (Dhanuka)","Maxima (PI)"]},
+          {tech:"Imidacloprid 17.8% SL",grp:"IRAC 4A",acre:55,unit:"ml",water:200,brands:["Confidor (Bayer)","Mida (Tata)","Media (Dhanuka)"]},
+          {tech:"Dimethoate 30% EC",grp:"IRAC 1B",acre:250,unit:"ml",water:200,brands:["Tafgor (Tata Rallis)","Rogor (FMC)"]}
+        ]
+      }
+    ]
+  },
+  {
+    id:"maize",icon:"🌽",season:"Kharif",name:{en:"Maize",hi:"मक्का"},
+    info:{
+      win:"20 Jun – 15 Jul",seed:8,spc:"60 × 20 cm",var:"Pratap Makka-9, HQPM-1, Bio-9637",yld:"15–24 Q/ac",
+      treat:{en:"Cyantraniliprole+Thiamethoxam FS 6ml/kg [Fortenza Duo] against early FAW",hi:"फॉल आर्मीवर्म बचाव हेतु 6ml/kg [Fortenza Duo (Syngenta)] बीज उपचार"}
+    },
+    ferts:[
+      {n:{en:"DAP (18:46:0)",hi:"डी.ए.पी."},kg:50,bag:50,w:{en:"Basal at sowing",hi:"बुवाई पर"}},
+      {n:{en:"Urea (2 Splits)",hi:"यूरिया (2 किस्त)"},kg:80,bag:45,w:{en:"25 DAS (knee-high) & 48 DAS",hi:"25 दिन व 48 दिन पर"}}
+    ],
+    cards:[
+      {
+        id:"maize_faw",kind:"pest",stg:"15–50 DAS",organ:"whorl",organLbl:{en:"Central Whorl",hi:"मध्य गोभ"},phi:"25d",
+        assetBase:"maize-faw",t:{en:"Fall Armyworm (FAW)",hi:"फॉल आर्मीवर्म"},
+        sym:{en:"Papery window-panes, ragged whorl holes & wet sawdust frass inside funnel. ETL: 5% plants (early) or 10% (mid-whorl).",hi:"पारदर्शी झिल्ली, गोभ में कटे छेद व गीले बुरादे जैसा मल। सीमा: शुरुआत में 5% पौधे प्रभावित।"},
+        ipm:{en:"5 FAW traps/ac; pinch sand+lime (9:1) or spray Neem 1500ppm / Metarhizium directly down into central whorl.",hi:"5 फेरोमोन ट्रैप/एकड़; नोजल सीधा गोभ के अंदर रखकर नीम तेल या दवा डालें।"},
+        look:{en:"Not Stem Borer (neat horizontal row of pin-holes & dead-heart).",hi:"तना छेदक में सीधी कतार में बारीक छेद व सूखी गोभ दिखती है।"},
+        meds:[
+          {tech:"Emamectin Benzoate 5% SG",grp:"IRAC 6",acre:90,unit:"g",water:200,brands:["Proclaim (Syngenta)","EM-1 (Dhanuka)","Xplode (IIL)"]},
+          {tech:"Chlorantraniliprole 18.5% SC",grp:"IRAC 28",acre:80,unit:"ml",water:200,brands:["Coragen (FMC)","Voliam (Syngenta)","Cover (Dhanuka)"]},
+          {tech:"Spinetoram 11.7% SC",grp:"IRAC 5",acre:100,unit:"ml",water:200,brands:["Delegate (Corteva)","Largo (Dhanuka)","Summit (Tata)"]}
+        ]
+      },
+      {
+        id:"maize_blight",kind:"disease",stg:"35–75 DAS",organ:"leaf",organLbl:{en:"Lower Leaves",hi:"निचली पत्तियां"},phi:"25d",
+        assetBase:"maize-blight",t:{en:"Maydis & Turcicum Leaf Blight",hi:"मक्का पत्ती झुलसा (ब्लाइट)"},
+        sym:{en:"Tan-brown elongated cigar-shaped lesions climbing from lower leaves in humid rains. ETL: 10% lower leaf area pre-tassel.",hi:"बारिश की नमी में निचली पत्तियों पर लंबे सिगार जैसे भूरे धब्बे। सीमा: 10% निचली पत्ती प्रभावित।"},
+        ipm:{en:"Drain excess rainwater in Mewar/Hadoti; strip bottom 2 blighted leaves touching soil; bury old crop trash.",hi:"जल निकासी रखें व जमीन छूती रोगी निचली 2 पत्तियां हटाकर नष्ट करें।"},
+        look:{en:"Not N-deficiency (smooth V-yellowing down midrib from leaf tip).",hi:"नाइट्रोजन कमी में पत्ती नोक से मध्य नस पर V-आकार पीलापन आता है।"},
+        meds:[
+          {tech:"Azoxystrobin 18.2% + Difenoconazole 11.4% SC",grp:"FRAC 11+3",acre:200,unit:"ml",water:200,brands:["Amistar Top (Syngenta)","Godewa Super (Dhanuka)"]},
+          {tech:"Mancozeb 75% WP",grp:"FRAC M03",acre:600,unit:"g",water:200,brands:["Indofil M-45","Dhanuka M-45","Dithane M-45"]}
+        ]
+      }
+    ]
+  },
+  {
+    id:"groundnut",icon:"🥜",season:"Kharif",name:{en:"Groundnut",hi:"मूंगफली"},
+    info:{
+      win:"Jun – Early Jul",seed:35,spc:"30 × 10 cm",var:"RG-382, HNG-10, HNG-69, Girnar-4",yld:"8–14 Q/ac",
+      treat:{en:"Tebuconazole 2% DS 1.5g/kg [Raxil Easy] + Imidacloprid 600 FS 2ml/kg [Gaucho] for White Grub",hi:"कॉलर रॉट हेतु [Raxil Easy] 1.5g/kg + सफेद लट हेतु [Gaucho] 2ml/kg बीज उपचार"}
+    },
+    ferts:[
+      {n:{en:"SSP or DAP",hi:"SSP या DAP"},kg:45,bag:50,w:{en:"Basal at sowing",hi:"बुवाई पर"}},
+      {n:{en:"Gypsum (Ca+S)",hi:"जिप्सम"},kg:100,bag:50,w:{en:"At pegging (35–40 DAS) for pod fill",hi:"सुई बनते समय (35–40 दिन)"}}
+    ],
+    cards:[
+      {
+        id:"groundnut_white_grub",kind:"pest",stg:"15–70 DAS",organ:"root",organLbl:{en:"Taproot & Pods",hi:"जड़ व मूंगफली"},phi:"30d",
+        assetBase:"groundnut-white-grub",t:{en:"White Grub (Safed Lat)",hi:"सफेद लट (व्हाइट ग्रब)"},
+        sym:{en:"Plants wilt & die in continuous row stretches; uprooting shows C-shaped creamy grubs & bitten taproots. ETL: 1 grub/m².",hi:"कतार में लगातार पौधे सूखना; उखाड़ने पर कटी जड़ व 'C' आकार की सफेद लट दिखना।"},
+        ipm:{en:"Gaucho seed coat is primary defence; set light traps & Anisole lures on Khejri/Neem trees for 4 nights after 1st monsoon rain.",hi:"Gaucho बीज उपचार प्राथमिक बचाव; पहली मानसून बारिश बाद खेजड़ी/नीम पर प्रकाश पाश व एनिसोल स्पंज लगाएं।"},
+        look:{en:"Not Collar Rot (black sooty fungal rot at stem neck, root not bitten clean).",hi:"कॉलर रॉट में तना जमीन के पास काला सड़ता है, जड़ दांतों से कटी नहीं होती।"},
+        meds:[
+          {tech:"Imidacloprid 17.8% SL (Root-zone drench)",grp:"IRAC 4A",acre:120,unit:"ml",water:250,brands:["Confidor (Bayer)","Mida (Tata)","Media (Dhanuka)"]},
+          {tech:"Fipronil 0.3% GR (Moist soil sand mix)",grp:"IRAC 2B",acre:6000,unit:"g",water:0,brands:["Regent GR (Bayer)","Fax GR (Dhanuka)","Agadi GR"]}
+        ]
+      },
+      {
+        id:"groundnut_tikka",kind:"disease",stg:"35–85 DAS",organ:"leaf",organLbl:{en:"Lower Canopy",hi:"निचली पत्तियां"},phi:"16–34d",
+        assetBase:"groundnut-tikka",t:{en:"Tikka Leaf Spot Complex",hi:"टिक्का रोग (पत्ती धब्बा)"},
+        sym:{en:"Dark brown circular spots with yellow halo on upper leaf & black spots below causing leaf drop. ETL: 10–15% lower leaves.",hi:"पीले घेरे वाले गहरे भूरे गोल धब्बे व पत्ती झड़ना। सीमा: निचली पत्तियों पर 10–15% धब्बे।"},
+        ipm:{en:"Rotate groundnut; enrich furrow FYM with 2 kg Trichoderma; use 200+ L water/ac to penetrate dense lower canopy.",hi:"फसल चक्र अपनाएं; निचली पत्तियों तक दवा पहुंचाने हेतु 200+ लीटर पानी/एकड़ लगाएं।"},
+        look:{en:"Not Rust (orange-red pustules underneath; dried leaves stay attached).",hi:"रतुआ में पत्ती के नीचे लाल-नारंगी दाने उभरते हैं।"},
+        meds:[
+          {tech:"Difenoconazole 25% EC",grp:"FRAC 3",acre:200,unit:"ml",water:200,brands:["Score (Syngenta)"]},
+          {tech:"Metiram 70% WG",grp:"FRAC M03",acre:800,unit:"g",water:220,brands:["Polyram (BASF)"]},
+          {tech:"Tebuconazole 25.9% EC",grp:"FRAC 3",acre:200,unit:"ml",water:200,brands:["Folicur (Bayer)","Orius (Adama)"]}
+        ]
+      }
+    ]
+  },
+  {
+    id:"soybean",icon:"🫘",season:"Kharif",name:{en:"Soybean",hi:"सोयाबीन"},
+    info:{
+      win:"25 Jun – 10 Jul",seed:30,spc:"30–45 × 6 cm",var:"JS-2034, JS-2069, RKS-113, NRC-138",yld:"6–10 Q/ac",
+      treat:{en:"Penflufen+Trifloxystrobin 1ml/kg [EverGol Xtend] + Thiamethoxam 30% FS 10ml/kg [Cruiser] + Rhizobium",hi:"[EverGol Xtend] या [Vitavax Power] + [Cruiser] 10ml/kg + राइजोबियम"}
+    },
+    ferts:[
+      {n:{en:"DAP (18:46:0)",hi:"डी.ए.पी."},kg:35,bag:50,w:{en:"Basal at sowing",hi:"बुवाई पर"}},
+      {n:{en:"Bentonite Sulphur",hi:"सल्फर 90%"},kg:8,bag:10,w:{en:"Basal in Hadoti clay",hi:"काली मिट्टी में बुवाई पर"}}
+    ],
+    cards:[
+      {
+        id:"soybean_pod_bug",kind:"pest",stg:"25–75 DAS",organ:"stem",organLbl:{en:"Petiole & Pods",hi:"डंठल व फली"},phi:"20d",
+        assetBase:"soybean-pod-bug",t:{en:"Girdle Beetle & Semilooper",hi:"गर्डल बीटल (चक्र भृंग) व इल्ली"},
+        sym:{en:"Two parallel ring cuts on stem/petiole making top leaf hang dry; defoliation & flat pods. ETL: 5% girdled plants.",hi:"डंठल पर दो समानांतर गोल छल्ले जिससे ऊपरी पत्ती लटककर सूखती है। सीमा: 5% पौधे प्रभावित।"},
+        ipm:{en:"Pinch off freshly girdled drooping shoots below the lower ring weekly before grub bores down; set 10 bird perches/ac.",hi:"लटकी डंठल को निचले छल्ले के नीचे से तोड़कर हर सप्ताह नष्ट करें; 10 पक्षी अड्डे लगाएं।"},
+        look:{en:"Not Yellow Mosaic Virus (bright yellow mottling, no ring cut on stem).",hi:"पीला मोज़ेक वायरस में तने पर कट का छल्ला नहीं होता।"},
+        meds:[
+          {tech:"Chlorantraniliprole 18.5% SC",grp:"IRAC 28",acre:60,unit:"ml",water:200,brands:["Coragen (FMC)","Voliam (Syngenta)","Cover (Dhanuka)"]},
+          {tech:"Thiacloprid 21.7% SC",grp:"IRAC 4A",acre:250,unit:"ml",water:200,brands:["Alanto (Bayer)","Splendour (FMC)"]}
+        ]
+      },
+      {
+        id:"soybean_anthracnose",kind:"disease",stg:"45–85 DAS",organ:"pod",organLbl:{en:"Veins & Pods",hi:"नसें व फलियां"},phi:"21d",
+        assetBase:"",t:{en:"Anthracnose & Pod Blight",hi:"एन्थ्रेक्नोज (फली झुलसा)"},
+        sym:{en:"Reddish-brown sunken blotches with black dots on veins, stems & twisted seedless pods. ETL: Early pod (R3) in heavy rain.",hi:"नसों, तने व फलियों पर लाल-भूरे धब्बे व काले बिंदु; बिना दाने की मुड़ी फलियां।"},
+        ipm:{en:"Sow on Broad-Bed Furrow (BBF) in Hadoti black clay to prevent waterlogging; test seed germination (>70%).",hi:"हाड़ौती की काली मिट्टी में BBF (चौड़ी क्यारी-नाली) से जल निकासी रखें।"},
+        look:{en:"Not bug punctures (pin-pricks lack sunken red-brown vein streaks).",hi:"फली कीट डंक में नसों पर लाल-भूरे धंसे धब्बे नहीं होते।"},
+        meds:[
+          {tech:"Tebuconazole 50% + Trifloxystrobin 25% WG",grp:"FRAC 3+11",acre:140,unit:"g",water:200,brands:["Nativo (Bayer)","Tivona"]},
+          {tech:"Tebuconazole 25.9% EC",grp:"FRAC 3",acre:250,unit:"ml",water:200,brands:["Folicur (Bayer)","Orius (Adama)"]}
+        ]
+      }
+    ]
+  },
+  {
+    id:"bajra",icon:"🌾",season:"Kharif",name:{en:"Bajra",hi:"बाजरा"},
+    info:{
+      win:"Monsoon Onset (Jun–Jul)",seed:1.6,spc:"45 × 12 cm",var:"HHB-67 Imp, MPMH-17, RHB-177, RHB-233",yld:"6–12 Q/ac",
+      treat:{en:"Metalaxyl 35% WS 6g/kg [Metal-D] + Imidacloprid 600 FS 5ml/kg [Gaucho]; 20% salt wash for ergot",hi:"जोगिया हेतु [Metal-D] 6g/kg + तना मक्खी हेतु [Gaucho]; अरगट हेतु 20% नमक घोल सफाई"}
+    },
+    ferts:[
+      {n:{en:"DAP (18:46:0)",hi:"डी.ए.पी."},kg:25,bag:50,w:{en:"Basal at sowing",hi:"बुवाई पर"}},
+      {n:{en:"Urea",hi:"यूरिया"},kg:30,bag:45,w:{en:"25–30 DAS in moist soil",hi:"25–30 दिन (बारिश नमी में)"}}
+    ],
+    cards:[
+      {
+        id:"bajra_shootfly",kind:"pest",stg:"7–35 DAS",organ:"whorl",organLbl:{en:"Central Shoot",hi:"मध्य गोभ"},phi:"21d",
+        assetBase:"",t:{en:"Shoot Fly & Stem Borer (Dead-Heart)",hi:"तना मक्खी व तना छेदक"},
+        sym:{en:"Central whorl dries into an easily pullable foul-smelling 'dead-heart'. ETL: 5–10% seedlings in late July sowing.",hi:"बीच की कोंपल सूखकर 'डेड-हार्ट' बनती है जो खींचने पर आसानी से निकलती है। सीमा: 5–10% पौधे।"},
+        ipm:{en:"Sow promptly with first monsoon shower; pull out & destroy dead-hearts during 20 DAS thinning; spray Neem 1500ppm.",hi:"मानसून की पहली बारिश पर बुवाई करें व 20 दिन थिनिंग में सूखी गोभ वाले पौधे नष्ट करें।"},
+        look:{en:"Not drought/grub wilt (where whole plant dries, not just central shoot).",hi:"सूखा/सफेद लट में पूरा पौधा सूखता है, केवल बीच की गोभ नहीं।"},
+        meds:[
+          {tech:"Chlorantraniliprole 18.5% SC (Stem Borer)",grp:"IRAC 28",acre:60,unit:"ml",water:180,brands:["Coragen (FMC)","Cover (Dhanuka)","Shenzi (UPL)"]},
+          {tech:"Imidacloprid 17.8% SL (Seedling Shoot Fly)",grp:"IRAC 4A",acre:60,unit:"ml",water:160,brands:["Confidor (Bayer)","Mida (Tata)","Media (Dhanuka)"]}
+        ]
+      },
+      {
+        id:"bajra_downy_mildew",kind:"disease",stg:"20–50 DAS",organ:"pod",organLbl:{en:"Earhead",hi:"बाली व पत्ती"},phi:"21d",
+        assetBase:"bajra-downy-mildew",t:{en:"Downy Mildew (Green Ear / Jogiya)",hi:"जोगिया / हरित बाली रोग"},
+        sym:{en:"Pale leaf streaks with white fuzz underneath; earhead turns into leafy green broom. ETL: Rogue infected plants <30 DAS.",hi:"पत्तियों पर पीली धारियां व बाली दानों की जगह हरी पत्तियों का गुच्छा बनना। 30 दिन पूर्व रोगी पौधे उखाड़ें।"},
+        ipm:{en:"Sow Metalaxyl-coated hybrid seed; avoid saving seed from affected plot; rotate Bajra with Guar or Moong.",hi:"प्रमाणित उपचारित संकर बीज ही बोएं व ग्वार/मूंग के साथ फसल चक्र अपनाएं।"},
+        look:{en:"Not Smut (black powder sacs) or Ergot (pink sticky droplets).",hi:"कांगियारी (काला पाउडर) व अरगट (गुलाबी चिपचिपा रस) से अलग।"},
+        meds:[
+          {tech:"Metalaxyl 8% + Mancozeb 64% WP",grp:"FRAC 4+M03",acre:500,unit:"g",water:200,brands:["Ridomil Gold (Syngenta)","Matco (Indofil)","Unilax (UPL)"]}
+        ]
+      },
+      {
+        id:"bajra_ergot",kind:"disease",stg:"45–65 DAS",organ:"pod",organLbl:{en:"Blooming Ear",hi:"फूलती बाली"},phi:"21d",
+        assetBase:"bajra-ergot",t:{en:"Ergot (Chepa / Honeydew)",hi:"अरगट (चेपा) रोग"},
+        sym:{en:"Pink sticky honeydew oozing from florets, hardening into toxic black pegs. ETL: Boot/early bloom in >3d cloudy drizzle.",hi:"बाली से गुलाबी चिपचिपा रस निकलकर काले जहरीले दानों में बदलना। बादल-बूंदाबांदी में बचाव स्प्रे।"},
+        ipm:{en:"SAFETY ALERT: Keep ergot grain out of human food & cattle feed! Skim black sclerotia in 20% salt water before sowing.",hi:"सावधानी: अरगट दाने खाने या पशु चारे में न दें! बुवाई पूर्व 20% नमक घोल से बीज साफ करें।"},
+        look:{en:"Not morning dew or yellow pollen (neither is sticky pink).",hi:"सुबह की ओस या पीला पराग चिपचिपा गुलाबी नहीं होता।"},
+        meds:[
+          {tech:"Mancozeb 75% WP (Early Bloom Preventive)",grp:"FRAC M03",acre:500,unit:"g",water:200,brands:["Indofil M-45","Dhanuka M-45","Dithane M-45"]}
+        ]
+      }
+    ]
+  },
+  {
+    id:"guar",icon:"🫛",season:"Kharif",name:{en:"Guar",hi:"ग्वार"},
+    info:{
+      win:"1 Jul – 25 Jul",seed:6,spc:"30–45 × 12 cm",var:"RGC-936, RGC-1038, RGC-1066, HG-563",yld:"4–8 Q/ac",
+      treat:{en:"Carbendazim+Mancozeb 2g/kg [Saaf] or Trichoderma 10g/kg [Bioderma], dry in shade + Rhizobium/PSB",hi:"[Saaf] 2g/kg या ट्राइकोडर्मा से उपचारित कर सुखाएं + राइजोबियम/PSB"}
+    },
+    ferts:[
+      {n:{en:"DAP (18:46:0)",hi:"डी.ए.पी."},kg:20,bag:50,w:{en:"Basal (fixes own N)",hi:"बुवाई पर"}},
+      {n:{en:"Gypsum",hi:"जिप्सम"},kg:60,bag:50,w:{en:"Pre-sowing sandy soil",hi:"बुवाई पूर्व"}}
+    ],
+    cards:[
+      {
+        id:"guar_jassid",kind:"pest",stg:"25–65 DAS",organ:"leaf",organLbl:{en:"Leaf Underside",hi:"पत्ती निचली सतह"},phi:"20d",
+        assetBase:"",t:{en:"Jassids (Green Hopper) & Whitefly",hi:"हरा तेला व सफेद मक्खी"},
+        sym:{en:"Downward leaf curl, yellow-brown marginal hopperburn & tiny green hoppers/whiteflies on shaking. ETL: 2–3 nymphs/leaf.",hi:"पत्तियां नीचे मुड़कर किनारों से पीली पड़ना; हिलाने पर हरे तेला व सफेद मक्खी उड़ना। सीमा: 2–3 कीट/पत्ती।"},
+        ipm:{en:"10 yellow sticky traps/ac above canopy; spray Neem 1500ppm early; apply chemicals after 3:30 PM during bloom.",hi:"10 पीले चिपचिपे ट्रैप/एकड़ लगाएं; शुरुआत में नीम तेल व फूल अवस्था में शाम को स्प्रे करें।"},
+        look:{en:"Not Bacterial Blight (water-soaked V-blotches without live insects).",hi:"जीवाणु झुलसा में पत्ती के नीचे रस चूसक कीट नहीं मिलते।"},
+        meds:[
+          {tech:"Thiamethoxam 25% WG",grp:"IRAC 4A",acre:40,unit:"g",water:180,brands:["Actara (Syngenta)","Areva (Dhanuka)","Maxima (PI)"]},
+          {tech:"Imidacloprid 17.8% SL",grp:"IRAC 4A",acre:50,unit:"ml",water:180,brands:["Confidor (Bayer)","Mida (Tata)","Media (Dhanuka)"]}
+        ]
+      },
+      {
+        id:"guar_bacterial_blight",kind:"disease",stg:"35–70 DAS",organ:"leaf",organLbl:{en:"Leaf Edges",hi:"पत्ती किनारे"},phi:"15d",
+        assetBase:"guar-bacterial-blight",t:{en:"Bacterial Leaf Blight",hi:"जीवाणु पत्ती झुलसा"},
+        sym:{en:"Water-soaked marginal spots expanding into dark brown V-shaped blotches & black stem streaks. ETL: First post-rain lesions.",hi:"पत्तियों के किनारों से V-आकार के गहरे भूरे धब्बे व काला तना। बारिश बाद पहले धब्बे पर स्प्रे।"},
+        ipm:{en:"Sow certified HG-563 / RGC-1066; avoid walking or hoeing in wet dew-covered crop—water droplets spread bacteria rapidly.",hi:"प्रमाणित बीज बोएं; ओस या गीली फसल में खेत के अंदर निराई न करें।"},
+        look:{en:"Not Powdery Mildew (dry white floury patches on upper blade).",hi:"छाछ्या में पत्ती पर सफेद पाउडर दिखता है।"},
+        meds:[
+          {tech:"Copper Oxychloride 50% WP",grp:"FRAC M01",acre:500,unit:"g",water:200,brands:["Blitox (Tata Rallis)","Blue Copper (Crystal)","Dhanucop (Dhanuka)"]}
+        ]
+      },
+      {
+        id:"guar_powdery_mildew",kind:"disease",stg:"50–85 DAS",organ:"leaf",organLbl:{en:"Upper Leaf",hi:"ऊपरी पत्ती"},phi:"15d",
+        assetBase:"guar-powdery-mildew",t:{en:"Powdery Mildew (Chhachhiya)",hi:"छाछ्या रोग (पाउडरी मिल्ड्यू)"},
+        sym:{en:"White flour-like fungal patches spreading across leaves & young pods in warm dry spells. ETL: 5–10% lower-mid leaves.",hi:"गर्म-सूखे मौसम में पत्तियों व फलियों पर सफेद आटे जैसा पाउडर। सीमा: 5–10% निचली पत्तियां।"},
+        ipm:{en:"Keep 30–45 cm row spacing; avoid spraying sulphur above 35°C midday heat to prevent leaf scorch.",hi:"30–45 सेमी कतार दूरी रखें; 35°C से अधिक धूप में सल्फर स्प्रे न करें।"},
+        look:{en:"Not roadside dust (dust wipes clean without yellow lesion underneath).",hi:"धूल पोंछने पर नीचे पीला रोग निशान नहीं होता।"},
+        meds:[
+          {tech:"Wettable Sulphur 80% WP / WDG",grp:"FRAC M02",acre:600,unit:"g",water:200,brands:["Thiovit (Syngenta)","Sulfex (UPL)","Cosavet","Dhanusul"]},
+          {tech:"Hexaconazole 5% EC",grp:"FRAC 3",acre:200,unit:"ml",water:200,brands:["Contaf Plus (Tata Rallis)","Sitara (Indofil)"]}
+        ]
+      }
+    ]
+  }
+];
+
+let prefs = JSON.parse(localStorage.getItem("fp_prefs_v7") || localStorage.getItem("kc_prefs_v6") || "{}");
+let lang = prefs.lang || "en";
+let belt = prefs.belt || "all";
+let cropId = prefs.cropId || "gram";
+let viewMode = "crop";
+let sunlight = !!prefs.sunlight;
+const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let flipMode = prefs.flipMode || (reducedMotion ? "snap" : "flip3d");
+let curSlide = 0;
+let totalCount = 0;
+let isAnimating = false;
+const medChoice = {};
+const localPreview = JSON.parse(localStorage.getItem("fp_preview_v7") || localStorage.getItem("kg_rj_smart_v1") || "{}");
+let bookmarks = JSON.parse(localStorage.getItem("fp_bookmarks_v7") || localStorage.getItem("kc_bookmarks_v6") || "[]");
+let urlPartner = JSON.parse(sessionStorage.getItem("fp_url_partner") || "null"); // { shop, phone, loc }
+let activeSharePayload = null;
+const sharePayloads = {};
+let currentDeckKeys = [];
+let deferredInstallPrompt = null;
+
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._tm);
+  showToast._tm = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+/* =======================================================================
+   DEALER CO-BRANDING ENGINE (?shop=...&phone=...&loc=...)
+   ======================================================================= */
+function normalizePhone(raw){
+  const digits = String(raw || "").replace(/\D+/g, "");
+  if(!digits) return "";
+  if(digits.length === 10) return "91" + digits;
+  if(digits.length === 12 && digits.startsWith("91")) return digits;
+  return digits.slice(0, 14);
+}
+
+function parsePartnerFromUrl(){
+  const qParams = new URLSearchParams(window.location.search || "");
+  const hParams = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
+  const shop = (qParams.get("shop") || hParams.get("shop") || "").trim().slice(0, 55);
+  if(shop){
+    const phone = normalizePhone(qParams.get("phone") || hParams.get("phone") || "");
+    const loc = (qParams.get("loc") || hParams.get("loc") || "").trim().slice(0, 35);
+    urlPartner = { shop, phone, loc, fromUrl: true };
+    try { sessionStorage.setItem("fp_url_partner", JSON.stringify(urlPartner)); } catch(e){}
+  }
+}
+
+function getActivePartner(distEn){
+  if(urlPartner && urlPartner.shop) return urlPartner;
+  const dp = APP_CONFIG.districtPartners && APP_CONFIG.districtPartners[distEn];
+  if(dp && dp.shop) return { shop: dp.shop, phone: normalizePhone(dp.phone), loc: dp.loc || distEn, fromUrl: false };
+  return null;
+}
+
+function clearUrlPartner(){
+  urlPartner = null;
+  try { sessionStorage.removeItem("fp_url_partner"); } catch(e){}
+  try {
+    const cleanBase = window.location.origin + window.location.pathname + window.location.hash;
+    history.replaceState(null, "", cleanBase);
+  } catch(e){}
+  renderAll();
+}
+
+function updatePartnerBanner(distEn, curCardTitle){
+  const bar = document.getElementById("partnerBar");
+  const partner = getActivePartner(distEn);
+  if(!partner){
+    bar.classList.remove("show");
+    return;
+  }
+  bar.classList.add("show");
+  const locPart = partner.loc ? ` (${partner.loc})` : "";
+  document.getElementById("partnerText").textContent = `🏪 ${partner.shop}${locPart}`;
+  document.getElementById("partnerClearBtn").style.display = partner.fromUrl ? "inline-block" : "none";
+
+  const cta = document.getElementById("partnerCta");
+  if(partner.phone){
+    const msg = lang==="en"
+      ? `Namaste ${partner.shop}, I checked *${curCardTitle || "crop care"}* on *Fasal Panna*. Please share input availability at your counter.`
+      : `नमस्ते ${partner.shop}, मैंने *फ़सल पन्ना* पर *${curCardTitle || "फसल सलाह"}* देखा। कृपया अपने काउंटर पर दवा/बीज उपलब्धता बताएं।`;
+    cta.href = `https://wa.me/${partner.phone}?text=${encodeURIComponent(msg)}`;
+    cta.style.display = "inline-flex";
+    cta.textContent = lang==="en" ? "💬 Ask Counter" : "💬 काउंटर पूछें";
+  } else {
+    cta.style.display = "none";
+  }
+}
+
+/* Dealer Co-Branded Link Builder Actions */
+function buildCustomDealerUrl(){
+  const shop = (document.getElementById("dlShop").value || "").trim();
+  const phone = normalizePhone(document.getElementById("dlPhone").value || "");
+  const loc = (document.getElementById("dlLoc").value || "").trim();
+  if(!shop) return "";
+  const base = window.location.origin + window.location.pathname;
+  const qp = new URLSearchParams();
+  qp.set("shop", shop);
+  if(phone) qp.set("phone", phone);
+  if(loc) qp.set("loc", loc);
+  return `${base}?${qp.toString()}#crop=${encodeURIComponent(cropId)}`;
+}
+
+function updateDealerLinkPreview(){
+  const url = buildCustomDealerUrl();
+  document.getElementById("dlUrlPreview").textContent = url || "Enter shop name above to generate co-branded URL...";
+}
+
+async function copyDealerUrl(){
+  const url = buildCustomDealerUrl();
+  if(!url){ showToast("Enter Shop / FPO name first"); return; }
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast("🔗 Co-Branded Counter Link Copied!");
+  } catch(e){
+    prompt("Copy Counter URL:", url);
+  }
+}
+
+function previewDealerLive(){
+  const shop = (document.getElementById("dlShop").value || "").trim();
+  if(!shop){ showToast("Enter Shop / FPO name first"); return; }
+  const phone = normalizePhone(document.getElementById("dlPhone").value || "");
+  const loc = (document.getElementById("dlLoc").value || "").trim();
+  urlPartner = { shop, phone, loc, fromUrl: true };
+  try { sessionStorage.setItem("fp_url_partner", JSON.stringify(urlPartner)); } catch(e){}
+  closeSheets();
+  renderAll();
+  showToast(`🏪 Live Preview Active: ${shop}`);
+}
+
+function pitchDealerWhatsApp(){
+  const url = buildCustomDealerUrl();
+  const shop = (document.getElementById("dlShop").value || "").trim();
+  const phone = normalizePhone(document.getElementById("dlPhone").value || "");
+  if(!url){ showToast("Enter Shop / FPO name first"); return; }
+  const pitch = `Namaste *${shop}*,\n\nHere is your co-branded *Fasal Panna (फ़सल पन्ना)* digital Bigha spray & crop guide link for farmers:\n🔗 ${url}\n\n✅ Works offline on farmer phones\n✅ Displays *${shop}* + direct WhatsApp inquiry button on cards\n✅ Stamps your counter name on every shared Visual Prescription Slip (PNG)`;
+  const target = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(pitch)}` : `https://wa.me/?text=${encodeURIComponent(pitch)}`;
+  window.open(target, "_blank", "noopener");
+}
+
+/* =======================================================================
+   FARMER SYMPTOM FEEDBACK & COMMUNITY REQUEST INBOX (Zero-Backend)
+   ======================================================================= */
+function composeFeedbackPayload(){
+  const dist = document.getElementById("dist").value || "Rajasthan";
+  const c = CROPS.find(x => x.id === cropId) || CROPS[0];
+  const topic = document.getElementById("fbType").value;
+  const village = (document.getElementById("fbVillage").value || "").trim();
+  const note = (document.getElementById("fbNote").value || "").trim();
+  const curKey = currentDeckKeys[curSlide];
+  const cardRef = curKey ? `${curKey.cropId}/${curKey.cardId}` : cropId;
+  return { dist, cropName: c.name.en, topic, village, note, cardRef };
+}
+
+function sendFeedbackWhatsApp(){
+  const p = composeFeedbackPayload();
+  if(!p.note){ showToast(lang==="en" ? "Please write a brief symptom or note first" : "कृपया पहले संक्षिप्त विवरण लिखें"); return; }
+  const msg = `*Fasal Panna — Community Desk*\n📌 Topic: ${p.topic}\n📍 District: ${p.dist}${p.village ? " ("+p.village+")" : ""}\n🌱 Crop Page: ${p.cropName} [${p.cardRef}]\n📝 Note: ${p.note}`;
+  const num = normalizePhone(APP_CONFIG.ownerWhatsApp);
+  const waUrl = num ? `https://wa.me/${num}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(waUrl, "_blank", "noopener");
+  closeSheets();
+}
+
+function sendFeedbackGitHub(){
+  const p = composeFeedbackPayload();
+  if(!p.note){ showToast(lang==="en" ? "Please write a brief symptom or note first" : "कृपया पहले संक्षिप्त विवरण लिखें"); return; }
+  const title = `[${p.topic}] ${p.cropName} — ${p.dist}`;
+  const body = `**Topic:** ${p.topic}\n**District / Tehsil:** ${p.dist} ${p.village ? "("+p.village+")" : ""}\n**Active Panna:** ${p.cardRef}\n\n**Field Note / Request:**\n${p.note}`;
+  const ghUrl = `https://github.com/${APP_CONFIG.githubRepo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  window.open(ghUrl, "_blank", "noopener");
+  closeSheets();
+}
+
+function savePrefs(){
+  const dEl = document.getElementById("dist");
+  prefs = {
+    lang, belt, cropId, sunlight, flipMode,
+    dist: dEl ? dEl.value : "Jaipur",
+    area: document.getElementById("area").value,
+    unit: document.getElementById("unit").value,
+    tank: document.getElementById("tank").value
+  };
+  localStorage.setItem("fp_prefs_v7", JSON.stringify(prefs));
+}
+
+function saveBookmarks(){
+  localStorage.setItem("fp_bookmarks_v7", JSON.stringify(bookmarks));
+  updateBookmarkBadge();
+}
+
+function updateBookmarkBadge(){
+  const btn = document.getElementById("bmTopBtn");
+  document.getElementById("bmCount").textContent = String(bookmarks.length);
+  btn.classList.toggle("has", bookmarks.length > 0);
+}
+
+function isBookmarked(bmKey){
+  return bookmarks.includes(bmKey);
+}
+
+function toggleBookmark(bmKey){
+  const idx = bookmarks.indexOf(bmKey);
+  if(idx >= 0){
+    bookmarks.splice(idx, 1);
+    showToast(lang==="en" ? "Removed from Saved Pages" : "सेव सूची से हटाया गया");
+  } else {
+    bookmarks.unshift(bmKey);
+    showToast(lang==="en" ? "🔖 Saved to Fasal Panna!" : "🔖 फ़सल पन्ना में सेव हो गया!");
+  }
+  saveBookmarks();
+  if(viewMode === "saved" && bookmarks.length === 0){
+    viewMode = "crop";
+    curSlide = 0;
+  }
+  renderAll();
+  if(document.getElementById("bmSheet").classList.contains("open")) renderBookmarkSheet();
+}
+
+/* =======================================================================
+   DEEP-LINK URL ROUTING (Preserves Partner ?shop= Co-Branding Automatically)
+   ======================================================================= */
+function makeCardUrl(cId, cardId){
+  const base = window.location.origin + window.location.pathname;
+  const distEn = document.getElementById("dist")?.value || "Jaipur";
+  const partner = getActivePartner(distEn);
+  let qStr = "";
+  if(partner && partner.fromUrl && partner.shop){
+    const qp = new URLSearchParams();
+    qp.set("shop", partner.shop);
+    if(partner.phone) qp.set("phone", partner.phone);
+    if(partner.loc) qp.set("loc", partner.loc);
+    qStr = "?" + qp.toString();
+  }
+  return `${base}${qStr}#crop=${encodeURIComponent(cId)}&card=${encodeURIComponent(cardId)}`;
+}
+
+function syncUrlHashQuietly(){
+  const item = currentDeckKeys[curSlide];
+  if(!item) return;
+  const hash = `#crop=${encodeURIComponent(item.cropId)}&card=${encodeURIComponent(item.cardId)}`;
+  try { history.replaceState(null, "", window.location.pathname + window.location.search + hash); } catch(e){}
+  const distEn = document.getElementById("dist")?.value || "Jaipur";
+  const cr = CROPS.find(x => x.id === item.cropId);
+  let title = cr ? cr.name[lang] : "";
+  if(cr && item.cardId !== "blueprint" && item.cardId !== "rules"){
+    const cd = cr.cards.find(s => s.id === item.cardId);
+    if(cd) title += " — " + cd.t[lang];
+  }
+  updatePartnerBanner(distEn, title);
+}
+
+function applyHashRoute(){
+  const h = (window.location.hash || "").replace(/^#/, "");
+  if(!h) return false;
+  const params = new URLSearchParams(h);
+  const cParam = params.get("crop");
+  const kParam = params.get("card");
+  const foundCrop = CROPS.find(x => x.id === cParam);
+  if(!foundCrop) return false;
+
+  viewMode = "crop";
+  cropId = foundCrop.id;
+  if(kParam === "blueprint" || !kParam){
+    curSlide = 0;
+  } else if(kParam === "rules"){
+    curSlide = foundCrop.cards.length + 1;
+  } else {
+    const cIdx = foundCrop.cards.findIndex(s => s.id === kParam);
+    curSlide = cIdx >= 0 ? cIdx + 1 : 0;
+  }
+  return true;
+}
+
+/* =======================================================================
+   4-WAY SHARE ENGINE + CO-BRANDED VISUAL PNG PRESCRIPTION GENERATOR
+   ======================================================================= */
+function openShareFor(bmKey){
+  const data = sharePayloads[bmKey];
+  if(!data) return;
+  activeSharePayload = data;
+  document.getElementById("sharePreviewBox").textContent = `${data.text}\n🔗 ${data.url}`;
+  document.getElementById("waDirectLink").href = `https://wa.me/?text=${encodeURIComponent(data.text + "\n🔗 " + data.url)}`;
+  openSheet("shareSheet");
+}
+
+async function shareViaSystem(){
+  if(!activeSharePayload) return;
+  if(navigator.share){
+    try {
+      await navigator.share({
+        title: activeSharePayload.title,
+        text: activeSharePayload.text,
+        url: activeSharePayload.url
+      });
+      closeSheets();
+    } catch(err){
+      if(err && err.name !== "AbortError") copyCardLink();
+    }
+  } else {
+    copyFullText();
+  }
+}
+
+async function copyCardLink(){
+  if(!activeSharePayload) return;
+  try {
+    await navigator.clipboard.writeText(activeSharePayload.url);
+    showToast(lang==="en" ? "🔗 Direct Panna Link Copied!" : "🔗 पन्ना का सीधा लिंक कॉपी हो गया!");
+  } catch(e){
+    prompt(lang==="en" ? "Copy direct page link:" : "पन्ना लिंक कॉपी करें:", activeSharePayload.url);
+  }
+}
+
+async function copyFullText(){
+  if(!activeSharePayload) return;
+  const full = `${activeSharePayload.text}\n🔗 ${activeSharePayload.url}`;
+  try {
+    await navigator.clipboard.writeText(full);
+    showToast(lang==="en" ? "📋 Full Advisory Copied!" : "📋 पूरी सलाह कॉपी हो गई!");
+  } catch(e){
+    prompt("Copy advisory:", full);
+  }
+}
+
+function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines){
+  const words = String(text || "").split(" ");
+  let line = "", count = 0;
+  for(let n = 0; n < words.length; n++){
+    const testLine = line + words[n] + " ";
+    if(ctx.measureText(testLine).width > maxWidth && n > 0){
+      ctx.fillText(line.trim(), x, y);
+      line = words[n] + " ";
+      y += lineHeight;
+      count++;
+      if(maxLines && count >= maxLines - 1){
+        line = words.slice(n).join(" ");
+        if(ctx.measureText(line).width > maxWidth) line = line.slice(0, 48) + "...";
+        break;
+      }
+    } else {
+      line = testLine;
+    }
+  }
+  ctx.fillText(line.trim(), x, y);
+  return y + lineHeight;
+}
+
+async function shareVisualCardPng(){
+  if(!activeSharePayload || !activeSharePayload.slip) return;
+  const sl = activeSharePayload.slip;
+  const partner = getActivePartner(sl.dist);
+  const canvas = document.createElement("canvas");
+  canvas.width = 720;
+  canvas.height = partner ? 870 : 820;
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#f1f5f9";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  /* Header Banner — Fasal Panna */
+  ctx.fillStyle = "#14532d";
+  ctx.fillRect(0, 0, 720, 128);
+  ctx.fillStyle = "#dc2626";
+  ctx.fillRect(36, 24, 112, 26);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 14px sans-serif";
+  ctx.fillText("FASAL PANNA", 46, 42);
+  ctx.font = "bold 30px sans-serif";
+  ctx.fillText("Fasal Panna — Rajasthan", 36, 85);
+  ctx.fillStyle = "#bbf7d0";
+  ctx.font = "bold 18px sans-serif";
+  ctx.fillText(`${sl.dist}  •  ${sl.crop}  •  ${sl.area}`, 36, 113);
+
+  /* Main White Card */
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(28, 146, 664, 608);
+  ctx.strokeStyle = "#cbd5e1";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(28, 146, 664, 608);
+
+  ctx.fillStyle = "#991b1b";
+  ctx.font = "bold 17px sans-serif";
+  ctx.fillText(sl.badge.toUpperCase(), 52, 184);
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "bold 27px sans-serif";
+  let y = wrapCanvasText(ctx, sl.headline, 52, 222, 616, 34, 2);
+
+  ctx.fillStyle = "#fef2f2";
+  ctx.fillRect(52, y + 6, 616, 108);
+  ctx.fillStyle = "#dc2626";
+  ctx.fillRect(52, y + 6, 6, 108);
+  ctx.fillStyle = "#991b1b";
+  ctx.font = "bold 16px sans-serif";
+  ctx.fillText(lang==="en" ? "SYMPTOM & THRESHOLD:" : "मुख्य पहचान व सीमा:", 70, y + 32);
+  ctx.fillStyle = "#1e293b";
+  ctx.font = "18px sans-serif";
+  wrapCanvasText(ctx, sl.line1, 70, y + 58, 582, 25, 2);
+  y += 130;
+
+  ctx.fillStyle = "#f0fdf4";
+  ctx.fillRect(52, y, 616, 98);
+  ctx.fillStyle = "#16a34a";
+  ctx.fillRect(52, y, 6, 98);
+  ctx.fillStyle = "#166534";
+  ctx.font = "bold 16px sans-serif";
+  ctx.fillText(lang==="en" ? "FIRST-LINE IPM / CARE:" : "प्रथम बचाव / प्रबंधन:", 70, y + 26);
+  ctx.fillStyle = "#1e293b";
+  ctx.font = "18px sans-serif";
+  wrapCanvasText(ctx, sl.line2, 70, y + 52, 582, 24, 2);
+  y += 116;
+
+  ctx.fillStyle = "#dcfce7";
+  ctx.fillRect(52, y, 616, 205);
+  ctx.strokeStyle = "#16a34a";
+  ctx.strokeRect(52, y, 616, 205);
+  ctx.fillStyle = "#14532d";
+  ctx.font = "bold 22px sans-serif";
+  wrapCanvasText(ctx, sl.rxTitle, 70, y + 34, 580, 28, 1);
+  ctx.fillStyle = "#1e3a8a";
+  ctx.font = "bold 17px sans-serif";
+  wrapCanvasText(ctx, sl.brands, 70, y + 64, 580, 24, 1);
+
+  const cols = [
+    [70, sl.m1Lbl, sl.m1Val],
+    [272, sl.m2Lbl, sl.m2Val],
+    [474, sl.m3Lbl, sl.m3Val]
+  ];
+  cols.forEach(([bx, bl, bv]) => {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(bx, y + 88, 180, 96);
+    ctx.fillStyle = "#475569";
+    ctx.font = "bold 14px sans-serif";
+    ctx.fillText(bl, bx + 14, y + 116);
+    ctx.fillStyle = "#14532d";
+    ctx.font = "bold 24px sans-serif";
+    ctx.fillText(bv, bx + 14, y + 156);
+  });
+
+  /* Optional Co-Branded Partner Counter Strip on Visual PNG */
+  if(partner){
+    ctx.fillStyle = "#fef3c7";
+    ctx.fillRect(28, 766, 664, 50);
+    ctx.strokeStyle = "#f59e0b";
+    ctx.strokeRect(28, 766, 664, 50);
+    ctx.fillStyle = "#78350f";
+    ctx.font = "bold 17px sans-serif";
+    const pLine = `Counter: ${partner.shop}${partner.loc ? " ("+partner.loc+")" : ""}${partner.phone ? "  •  +"+partner.phone : ""}`;
+    wrapCanvasText(ctx, pLine, 46, 797, 630, 22, 1);
+  }
+
+  ctx.fillStyle = "#334155";
+  ctx.font = "bold 15px sans-serif";
+  ctx.fillText(`PHI: ${sl.phi}  |  Verify CIB&RC crop label  |  KCC Helpline: 1800-180-1551`, 36, partner ? 844 : 792);
+
+  canvas.toBlob(async blob => {
+    if(!blob) return;
+    const fname = `fasal-panna-${sl.slug}.png`;
+    const file = new File([blob], fname, {type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try {
+        await navigator.share({files:[file], title:activeSharePayload.title, text:activeSharePayload.url});
+        return;
+      } catch(e){}
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = fname;
+    a.click();
+    showToast(lang==="en" ? "🖼️ Fasal Panna Slip Downloaded!" : "🖼️ फ़सल पन्ना पर्ची डाउनलोड हो गई!");
+  }, "image/png");
+}
+
+/* =======================================================================
+   BOOKMARK SHEET RENDERER
+   ======================================================================= */
+function describeBookmarkKey(bmKey){
+  const [cId, cardId] = String(bmKey).split("::");
+  const cr = CROPS.find(x => x.id === cId);
+  if(!cr) return null;
+  if(cardId === "blueprint"){
+    return {bmKey, crop:cr, cardId:"blueprint", title:`${cr.name[lang]} — ${lang==="en"?"Seed & Fertilizer Plan":"बीज व खाद प्लान"}`, sub:cr.info.var, badge:"SEED & FERT"};
+  }
+  if(cardId === "rules"){
+    return {bmKey, crop:cr, cardId:"rules", title:`${cr.name[lang]} — ${lang==="en"?"5 Tank Mixing Rules":"5 स्प्रे सुरक्षा नियम"}`, sub:"W-A-L-E • 180–220 L/ac", badge:"RULES"};
+  }
+  const s = cr.cards.find(x => x.id === cardId);
+  if(!s) return null;
+  const bList = s.meds.map(m => (m.brands&&m.brands[0]) ? m.brands[0] : m.tech).join(", ");
+  return {bmKey, crop:cr, cardId:s.id, title:`${cr.name[lang]} — ${s.t[lang]}`, sub:bList, badge:s.kind.toUpperCase()};
+}
+
+function renderBookmarkSheet(){
+  const listEl = document.getElementById("bmList");
+  const tb = document.getElementById("bmToolbar");
+  const valid = bookmarks.map(describeBookmarkKey).filter(Boolean);
+
+  if(!valid.length){
+    tb.innerHTML = "";
+    listEl.innerHTML = `<div style="padding:16px;text-align:center;color:var(--mut);font-size:.86rem;background:#f8fafc;border-radius:12px;border:1px dashed #cbd5e1">
+      ${lang==="en"
+        ? "No saved pages yet. Tap <b>🔖 Save</b> on any Fasal Panna card to build your seasonal offline deck."
+        : "अभी कोई पन्ना सेव नहीं है। किसी भी कार्ड पर <b>🔖 सेव</b> दबाकर अपनी ऑफलाइन सूची बनाएं।"}
+    </div>`;
+    return;
+  }
+
+  const combinedWa = `*Fasal Panna — Saved Crop Pages (${valid.length})*\n` +
+    valid.map((v, i) => `${i+1}. *${v.title}*\n   🏷️ ${v.sub}\n   🔗 ${makeCardUrl(v.crop.id, v.cardId)}`).join("\n\n");
+
+  tb.innerHTML = `
+    <button class="dbtn bm-on" style="flex:1;justify-content:center;padding:8px" onclick="openSavedDeck()">📖 ${lang==="en"?"Flip Saved Pages ("+valid.length+")":"सेव पन्ने पलटें ("+valid.length+")"}</button>
+    <a class="dbtn share" style="flex:1;justify-content:center;padding:8px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(combinedWa)}">📲 ${lang==="en"?"Share All":"सभी भेजें"}</a>
+    <button class="dbtn" style="padding:8px" onclick="clearAllBookmarks()">🗑️</button>
+  `;
+
+  listEl.innerHTML = valid.map(v => `
+    <div class="bm-row">
+      <div class="bm-info" onclick="jumpToBookmarkKey('${v.bmKey}')">
+        <strong>${v.crop.icon} ${v.title}</strong>
+        <small>${v.sub}</small>
+      </div>
+      <button class="bm-del" onclick="toggleBookmark('${v.bmKey}')" title="Remove">✕</button>
+    </div>
+  `).join("");
+}
+
+function openSavedDeck(){
+  if(!bookmarks.length){
+    showToast(lang==="en" ? "Save at least 1 page first with 🔖" : "पहले किसी पन्ने पर 🔖 दबाकर सेव करें");
+    return;
+  }
+  closeSheets();
+  viewMode = "saved";
+  curSlide = 0;
+  renderAll();
+  if(flipMode === "snap") document.getElementById("stageWrap").scrollTo({top:0, behavior:"instant"});
+}
+
+function clearAllBookmarks(){
+  bookmarks = [];
+  saveBookmarks();
+  if(viewMode === "saved"){ viewMode = "crop"; curSlide = 0; }
+  renderBookmarkSheet();
+  renderAll();
+}
+
+function jumpToBookmarkKey(bmKey){
+  const [cId, cardId] = String(bmKey).split("::");
+  const cr = CROPS.find(x => x.id === cId);
+  if(!cr) return;
+  closeSheets();
+  viewMode = "crop";
+  cropId = cr.id;
+  if(cardId === "blueprint") curSlide = 0;
+  else if(cardId === "rules") curSlide = cr.cards.length + 1;
+  else {
+    const idx = cr.cards.findIndex(s => s.id === cardId);
+    curSlide = idx >= 0 ? idx + 1 : 0;
+  }
+  savePrefs();
+  renderAll();
+  if(flipMode === "snap") setTimeout(() => goToSlide(curSlide, true), 50);
+}
+
+function setFlipMode(val){
+  flipMode = val;
+  document.getElementById("stageWrap").classList.toggle("snap-mode", flipMode === "snap");
+  savePrefs();
+  renderAll();
+  goToSlide(curSlide, false);
+}
+
+function candidatePaths(base){
+  if(!base) return [];
+  const v = `?v=${ASSET_VERSION}`;
+  return [
+    `./assets/${base}.webp${v}`,
+    `./assets/${base}.webp.jpeg${v}`,
+    `./assets/${base}.webp.webp${v}`,
+    `./assets/${base}.jpg${v}`,
+    `./assets/${base}.jpeg${v}`,
+    `./${base}.webp${v}`,
+    `./${base}.webp.jpeg${v}`,
+    `./${base}.webp.webp${v}`
+  ];
+}
+
+function blueprintSvg(c, seedKg, rawArea, unitText){
+  return `<div class="svg-hero" style="background:linear-gradient(135deg,#052e16 0%,#166534 60%,#15803d 100%)">
+    <svg viewBox="0 0 400 180" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+      <circle cx="340" cy="35" r="55" fill="rgba(255,255,255,0.06)"/>
+      <circle cx="50" cy="150" r="65" fill="rgba(255,255,255,0.05)"/>
+      <text x="26" y="68" font-size="36">${c.icon}</text>
+      <text x="76" y="58" fill="#ffffff" font-size="19.5" font-weight="900">${c.name[lang]} — ${lang==="en"?"Day 0 Blueprint":"बुवाई व खाद पन्ना"}</text>
+      <text x="76" y="78" fill="#bbf7d0" font-size="12" font-weight="700">${c.season} • ${c.info.win} • ${rawArea} ${unitText}</text>
+      <rect x="26" y="94" width="110" height="44" rx="9" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)"/>
+      <text x="36" y="110" fill="#bbf7d0" font-size="9" font-weight="800">${lang==="en"?"TOTAL SEED":"कुल बीज"}</text>
+      <text x="36" y="128" fill="#ffffff" font-size="15" font-weight="900">${seedKg} kg</text>
+      <rect x="145" y="94" width="118" height="44" rx="9" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)"/>
+      <text x="155" y="110" fill="#bbf7d0" font-size="9" font-weight="800">${lang==="en"?"SPACING":"कतार दूरी"}</text>
+      <text x="155" y="128" fill="#ffffff" font-size="13.5" font-weight="900">${c.info.spc}</text>
+      <rect x="272" y="94" width="102" height="44" rx="9" fill="rgba(254,240,138,0.2)" stroke="rgba(254,240,138,0.5)"/>
+      <text x="282" y="110" fill="#fef08a" font-size="9" font-weight="800">${lang==="en"?"YIELD REF":"सामान्य उपज"}</text>
+      <text x="282" y="128" fill="#ffffff" font-size="13.5" font-weight="900">${c.info.yld}</text>
+    </svg>
+  </div>`;
+}
+
+function organHeroSvg(s){
+  const part = s.organ;
+  const hi = "#ef4444", base = "#22c55e";
+  return `<div class="svg-hero" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)">
+    <svg viewBox="0 0 400 180" width="100%" height="100%">
+      <line x1="25" y1="132" x2="155" y2="132" stroke="#a16207" stroke-width="2" stroke-dasharray="4,3"/>
+      <path d="M90 132 L90 160 M90 140 L70 154 M90 144 L110 156" stroke="${part==='root'?hi:'#a16207'}" stroke-width="${part==='root'?4.5:2.5}" stroke-linecap="round" fill="none"/>
+      ${part==='root'?'<circle cx="90" cy="146" r="17" fill="rgba(239,68,68,.22)" stroke="#ef4444" stroke-width="1.5"/>':''}
+      <path d="M90 132 L90 44" stroke="${part==='stem'?hi:base}" stroke-width="${part==='stem'?5.5:3.5}" stroke-linecap="round"/>
+      <path d="M90 100 Q58 88 52 103 Q68 113 90 102 Z" fill="${part==='leaf'?hi:base}"/>
+      <path d="M90 82 Q122 70 128 85 Q112 95 90 84 Z" fill="${part==='leaf'?hi:base}"/>
+      <path d="M90 54 Q78 32 90 23 Q102 32 90 54 Z" fill="${part==='whorl'?hi:base}"/>
+      ${part==='whorl'?'<circle cx="90" cy="38" r="17" fill="rgba(239,68,68,.22)" stroke="#ef4444" stroke-width="1.5"/>':''}
+      <ellipse cx="108" cy="54" rx="7" ry="13" transform="rotate(20 108 54)" fill="${part==='pod'?hi:base}"/>
+      ${part==='pod'?'<circle cx="108" cy="54" r="17" fill="rgba(239,68,68,.22)" stroke="#ef4444" stroke-width="1.5"/>':''}
+      ${part==='leaf'?'<circle cx="70" cy="99" r="17" fill="rgba(239,68,68,.22)" stroke="#ef4444" stroke-width="1.5"/>':''}
+      ${part==='stem'?'<circle cx="90" cy="88" r="17" fill="rgba(239,68,68,.22)" stroke="#ef4444" stroke-width="1.5"/>':''}
+      <text x="172" y="68" fill="#f8fafc" font-size="15.5" font-weight="900">${s.t[lang]}</text>
+      <text x="172" y="90" fill="#94a3b8" font-size="12" font-style="italic">${s.organLbl[lang]} • ${s.stg}</text>
+      <rect x="172" y="106" width="195" height="28" rx="14" fill="rgba(239,68,68,0.2)" stroke="#ef4444"/>
+      <text x="186" y="124" fill="#fecaca" font-size="11" font-weight="800">🎯 ${lang==="en"?"Scout Highlighted Zone":"चिह्नित भाग की जांच करें"}</text>
+    </svg>
+  </div>`;
+}
+
+function rulesHeroSvg(tankL){
+  return `<div class="svg-hero" style="background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 100%)">
+    <svg viewBox="0 0 400 180" width="100%" height="100%">
+      <text x="24" y="50" fill="#ffffff" font-size="18" font-weight="900">🛡️ ${lang==="en"?"W-A-L-E Tank Mixing Order":"टंकी में दवा घोलने का सही क्रम"}</text>
+      <text x="24" y="69" fill="#bfdbfe" font-size="11.5" font-weight="700">${lang==="en"?"Prevents curdling, nozzle block & leaf burn":"दवा फटने, नोजल जाम व पत्ती जलने से बचाव"} (${tankL}L)</text>
+      ${[["1","50% Water","#38bdf8",24],["2","WP / WG","#facc15",98],["3","SC / SL","#4ade80",172],["4","EC / Oil","#fb923c",246],["5","100% Water","#60a5fa",320]].map(([n,lbl,col,x])=>`
+        <rect x="${x}" y="86" width="66" height="52" rx="10" fill="rgba(255,255,255,0.14)" stroke="${col}" stroke-width="1.8"/>
+        <text x="${x+33}" y="107" text-anchor="middle" fill="${col}" font-size="13.5" font-weight="900">#${n}</text>
+        <text x="${x+33}" y="126" text-anchor="middle" fill="#ffffff" font-size="9.8" font-weight="800">${lbl}</text>
+      `).join("")}
+    </svg>
+  </div>`;
+}
+
+function populateDist(){
+  const sel = document.getElementById("dist");
+  const prev = sel.value || prefs.dist || "Jaipur";
+  const list = DISTRICTS.filter(d => belt==="all" || d.b===belt);
+  sel.innerHTML = list.map(d => `<option value="${d.en}">${lang==="en"?d.en:d.hi} (${d.z})</option>`).join("");
+  if(list.some(d => d.en===prev)) sel.value = prev;
+  else if(belt==="ms") sel.value = "Nagaur";
+  else if(belt==="hm") sel.value = "Kota";
+}
+
+function setBelt(b){
+  belt = b;
+  document.querySelectorAll(".belt").forEach(x => x.classList.remove("on"));
+  const btn = document.getElementById("b-"+b);
+  if(btn) btn.classList.add("on");
+  populateDist();
+  saveAndRebuild();
+}
+
+function toggleSun(){
+  sunlight = !sunlight;
+  document.body.classList.toggle("sunlight", sunlight);
+  savePrefs();
+}
+
+function toggleLang(){
+  lang = lang==="en" ? "hi" : "en";
+  document.getElementById("langBtn").textContent = lang==="en" ? "हिंदी" : "EN";
+  document.getElementById("appTitle").textContent = lang==="en" ? APP_CONFIG.appNameEn : APP_CONFIG.appNameHi;
+  document.getElementById("lblFind").textContent = lang==="en" ? "Brands" : "ब्रांड";
+  document.getElementById("lblAsk").textContent = lang==="en" ? "Ask" : "सवाल";
+  document.getElementById("lblInstall").textContent = lang==="en" ? "App" : "ऐप";
+  document.getElementById("shBmTitle").textContent = lang==="en" ? "🔖 Saved Fasal Panna Pages" : "🔖 सेव किए गए फ़सल पन्ने";
+  document.getElementById("shShareTitle").textContent = lang==="en" ? "📤 Share Fasal Panna Page" : "📤 फ़सल पन्ना शेयर करें";
+  populateDist();
+  saveAndRebuild();
+}
+
+function openSheet(id){
+  document.getElementById(id).classList.add("open");
+  if(id==="searchSheet"){
+    renderSearchList();
+    setTimeout(()=>document.getElementById("qInput").focus(), 80);
+  } else if(id==="bmSheet"){
+    renderBookmarkSheet();
+  } else if(id==="dealerSheet"){
+    updateDealerLinkPreview();
+  }
+}
+function closeSheets(){
+  document.querySelectorAll(".sheet-backdrop").forEach(s => s.classList.remove("open"));
+}
+
+function openModal(src, cap){
+  if(!src) return;
+  document.getElementById("modalPic").src = src;
+  document.getElementById("modalCap").textContent = cap || "";
+  document.getElementById("imgModal").classList.add("open");
+}
+function closeModal(){ document.getElementById("imgModal").classList.remove("open"); }
+
+function selectCrop(id){
+  viewMode = "crop";
+  cropId = id;
+  curSlide = 0;
+  savePrefs();
+  renderAll();
+  syncUrlHashQuietly();
+  if(flipMode === "snap") document.getElementById("stageWrap").scrollTo({top:0, behavior:"instant"});
+}
+
+function switchMed(cardId, idx){
+  medChoice[cardId] = idx;
+  renderAll();
+}
+
+function savePreview(id, inp){
+  const f = inp.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    localPreview[id] = e.target.result;
+    try { localStorage.setItem("fp_preview_v7", JSON.stringify(localPreview)); } catch(err){}
+    renderAll();
+  };
+  r.readAsDataURL(f);
+}
+
+function updateDots(){
+  document.querySelectorAll(".rdot").forEach((d,i) => d.classList.toggle("on", i===curSlide));
+  syncUrlHashQuietly();
+}
+
+function onSnapScroll(){
+  if(flipMode !== "snap") return;
+  const wrap = document.getElementById("stageWrap");
+  const h = wrap.clientHeight || 1;
+  curSlide = Math.round(wrap.scrollTop / h);
+  updateDots();
+}
+
+/* =======================================================================
+   REAL 3D INSHORTS SPLIT-HINGE PAGE-FLIP ENGINE
+   ======================================================================= */
+const flipState = { active:false, dir:0, targetIdx:0 };
+
+function cloneCardMarkup(slideIdx){
+  const slides = document.querySelectorAll("#slidesHost .slide");
+  const card = slides[slideIdx]?.querySelector(".scard");
+  if(!card) return "";
+  const cl = card.cloneNode(true);
+  cl.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+  return cl.outerHTML;
+}
+
+function setup3DRig(dir, nextIdx){
+  const rig = document.getElementById("flipRig");
+  const leaf = document.getElementById("rigLeaf");
+  const curHtml = cloneCardMarkup(curSlide);
+  const nxtHtml = cloneCardMarkup(nextIdx);
+
+  leaf.style.transition = "none";
+  if(dir === 1){
+    document.getElementById("rigTopInner").innerHTML = curHtml;
+    document.getElementById("rigBotInner").innerHTML = nxtHtml;
+    document.getElementById("leafFrontInner").innerHTML = curHtml;
+    document.getElementById("leafBackInner").innerHTML = nxtHtml;
+    leaf.className = "flip-leaf from-bot";
+    leaf.style.transform = "rotateX(0deg)";
+  } else {
+    document.getElementById("rigTopInner").innerHTML = nxtHtml;
+    document.getElementById("rigBotInner").innerHTML = curHtml;
+    document.getElementById("leafFrontInner").innerHTML = curHtml;
+    document.getElementById("leafBackInner").innerHTML = nxtHtml;
+    leaf.className = "flip-leaf from-top";
+    leaf.style.transform = "rotateX(0deg)";
+  }
+
+  document.querySelectorAll("#slidesHost .slide").forEach(s => s.classList.remove("active"));
+  rig.classList.add("on");
+  flipState.active = true;
+  flipState.dir = dir;
+  flipState.targetIdx = nextIdx;
+  applyRigProgress(0);
+}
+
+function applyRigProgress(p){
+  const clamped = Math.max(0, Math.min(1, p));
+  const deg = flipState.dir === 1 ? (clamped * 180) : (-clamped * 180);
+  const leaf = document.getElementById("rigLeaf");
+  leaf.style.transform = `rotateX(${deg.toFixed(2)}deg)`;
+
+  const sinVal = Math.sin(clamped * Math.PI);
+  if(flipState.dir === 1){
+    document.getElementById("shadeBot").style.opacity = ((1 - clamped) * 0.45).toFixed(2);
+    document.getElementById("shadeTop").style.opacity = (clamped * 0.42).toFixed(2);
+  } else {
+    document.getElementById("shadeTop").style.opacity = ((1 - clamped) * 0.45).toFixed(2);
+    document.getElementById("shadeBot").style.opacity = (clamped * 0.42).toFixed(2);
+  }
+  document.getElementById("shadeFront").style.opacity = (sinVal * 0.18).toFixed(2);
+  document.getElementById("shadeBack").style.opacity  = (sinVal * 0.18).toFixed(2);
+}
+
+function finish3DRig(commit){
+  if(!flipState.active) return;
+  isAnimating = true;
+  const leaf = document.getElementById("rigLeaf");
+  leaf.style.transition = "transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)";
+  applyRigProgress(commit ? 1 : 0);
+
+  setTimeout(() => {
+    if(commit) curSlide = flipState.targetIdx;
+    document.getElementById("flipRig").classList.remove("on");
+    const slides = document.querySelectorAll("#slidesHost .slide");
+    slides.forEach((s, i) => s.classList.toggle("active", i === curSlide));
+    updateDots();
+    flipState.active = false;
+    isAnimating = false;
+  }, 375);
+}
+
+function goToSlide(targetIdx, animate = true){
+  if(targetIdx < 0 || targetIdx >= totalCount) return;
+  if(flipMode === "snap"){
+    curSlide = targetIdx;
+    const slides = document.querySelectorAll("#slidesHost .slide");
+    if(slides[targetIdx]) slides[targetIdx].scrollIntoView({behavior: animate ? "smooth" : "instant"});
+    updateDots();
+    return;
+  }
+  if(isAnimating || targetIdx === curSlide){
+    const slides = document.querySelectorAll("#slidesHost .slide");
+    slides.forEach((s, i) => s.classList.toggle("active", i === curSlide));
+    updateDots();
+    return;
+  }
+  if(!animate){
+    curSlide = targetIdx;
+    const slides = document.querySelectorAll("#slidesHost .slide");
+    slides.forEach((s, i) => s.classList.toggle("active", i === curSlide));
+    updateDots();
+    return;
+  }
+  const dir = targetIdx > curSlide ? 1 : -1;
+  setup3DRig(dir, targetIdx);
+  void document.getElementById("rigLeaf").offsetWidth;
+  finish3DRig(true);
+}
+
+(function initTouchFlip(){
+  const stage = document.getElementById("stageWrap");
+  let startX = 0, startY = 0, startTime = 0, dragging = false, ignoreTouch = false, lastProgress = 0;
+
+  stage.addEventListener("touchstart", e => {
+    if(flipMode !== "flip3d" || isAnimating || e.touches.length !== 1) return;
+    if(e.target.closest(".mol-tabs")) { ignoreTouch = true; return; }
+    ignoreTouch = false;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    startTime = Date.now();
+    dragging = false;
+    lastProgress = 0;
+  }, {passive: true});
+
+  stage.addEventListener("touchmove", e => {
+    if(flipMode !== "flip3d" || isAnimating || ignoreTouch) return;
+    const dx = e.touches[0].clientX - startX;
+    const dy = e.touches[0].clientY - startY;
+
+    if(!dragging){
+      if(Math.abs(dy) < 12) return;
+      if(Math.abs(dx) > Math.abs(dy)) { ignoreTouch = true; return; }
+
+      const cbody = e.target.closest(".cbody");
+      if(cbody && cbody.scrollHeight > cbody.clientHeight + 6){
+        const canUp = dy > 0 && cbody.scrollTop > 2;
+        const canDn = dy < 0 && (cbody.scrollTop + cbody.clientHeight < cbody.scrollHeight - 2);
+        if(canUp || canDn) { ignoreTouch = true; return; }
+      }
+
+      const dir = dy < 0 ? 1 : -1;
+      const nextIdx = curSlide + dir;
+      if(nextIdx < 0 || nextIdx >= totalCount){
+        ignoreTouch = true;
+        return;
+      }
+      dragging = true;
+      setup3DRig(dir, nextIdx);
+    }
+
+    if(dragging){
+      if(e.cancelable) e.preventDefault();
+      const stageH = Math.max(240, stage.clientHeight * 0.58);
+      const raw = flipState.dir === 1 ? (-dy / stageH) : (dy / stageH);
+      lastProgress = Math.max(0, Math.min(0.98, raw));
+      applyRigProgress(lastProgress);
+    }
+  }, {passive: false});
+
+  stage.addEventListener("touchend", () => {
+    if(!dragging || !flipState.active) return;
+    dragging = false;
+    const elapsed = Math.max(1, Date.now() - startTime);
+    const fastFlick = elapsed < 260 && lastProgress > 0.11;
+    finish3DRig(lastProgress > 0.24 || fastFlick);
+  });
+
+  let wheelLock = 0;
+  stage.addEventListener("wheel", e => {
+    if(flipMode !== "flip3d" || isAnimating) return;
+    const now = Date.now();
+    if(now - wheelLock < 520 || Math.abs(e.deltaY) < 18) return;
+    wheelLock = now;
+    if(e.deltaY > 0 && curSlide < totalCount - 1) goToSlide(curSlide + 1, true);
+    else if(e.deltaY < 0 && curSlide > 0) goToSlide(curSlide - 1, true);
+  }, {passive: true});
+})();
+
+function saveAndRebuild(){
+  savePrefs();
+  renderAll();
+}
+
+function partnerFooterLine(distEn){
+  const p = getActivePartner(distEn);
+  if(!p) return "";
+  return `\n🏪 Counter: ${p.shop}${p.loc ? " ("+p.loc+")" : ""}${p.phone ? " • +"+p.phone : ""}`;
+}
+
+/* Individual Card Builders */
+function buildBlueprintSlide(c, slideIdx, totalSlides, ctxInfo){
+  const { dist, rawArea, unitShort, unitFull, a } = ctxInfo;
+  const bmKey = `${c.id}::blueprint`;
+  const saved = isBookmarked(bmKey);
+  const seedKg = (c.info.seed * a).toFixed(c.info.seed < 3 ? 2 : 1);
+  const url = makeCardUrl(c.id, "blueprint");
+
+  const shareTxt = `*Fasal Panna — ${c.name[lang]} Blueprint*\n📍 ${dist.en} | ${rawArea} ${unitFull}\n🌱 Seed: ${seedKg} kg | Coat: ${c.info.treat[lang]}\n` +
+    c.ferts.map(f => `• ${f.n[lang]}: ${(f.kg*a).toFixed(1)} kg (${(f.kg*a/f.bag).toFixed(1)} bags) — ${f.w[lang]}`).join("\n") +
+    partnerFooterLine(dist.en);
+
+  sharePayloads[bmKey] = {
+    title: `Fasal Panna — ${c.name[lang]} Seed & Fertilizer`,
+    text: shareTxt,
+    url,
+    slip: {
+      slug: `${c.id}-blueprint`,
+      dist: dist.en, crop: c.name[lang], area: `${rawArea} ${unitFull}`,
+      badge: `${c.name[lang]} • SEED & FERTILIZER`,
+      headline: `${c.name[lang]}: ${lang==="en"?"Seed Care, Varieties & Fertilizer":"बीज उपचार, किस्में व खाद"}`,
+      line1: `Varieties: ${c.info.var} | Window: ${c.info.win} (${c.info.spc})`,
+      line2: `Seed Coat (${seedKg} kg): ${c.info.treat[lang]}`,
+      rxTitle: c.ferts[0] ? `${c.ferts[0].n[lang]} + ${c.ferts[1]?c.ferts[1].n[lang]:""}` : "Basal Nutrition",
+      brands: "Adjust per Soil Health Card & FYM",
+      m1Lbl: "SEED QTY", m1Val: `${seedKg} kg`,
+      m2Lbl: c.ferts[0] ? c.ferts[0].n.en.slice(0,11) : "FERT 1", m2Val: c.ferts[0] ? `${(c.ferts[0].kg*a).toFixed(0)} kg` : "-",
+      m3Lbl: c.ferts[1] ? c.ferts[1].n.en.slice(0,11) : "FERT 2", m3Val: c.ferts[1] ? `${(c.ferts[1].kg*a).toFixed(0)} kg` : "-",
+      phi: "Day 0–45"
+    }
+  };
+
+  const nextIdx = (slideIdx + 1) < totalSlides ? (slideIdx + 1) : 0;
+  const nxtLabel = (slideIdx + 1) < totalSlides ? (lang==="en"?"Flip ↓":"पलटें ↓") : (lang==="en"?"Top ⬆️":"शुरू ⬆️");
+
+  return `<section class="slide ${curSlide===slideIdx?'active':''}">
+    <article class="scard">
+      <div class="hero">
+        ${blueprintSvg(c, seedKg, rawArea, unitFull)}
+        <div class="hero-top">
+          <span class="hbadge seed">🌱 ${lang==="en"?"Panna 1: Seed & Nutrition":"पन्ना 1: बीज व खाद"}</span>
+          <span class="hbadge">${slideIdx + 1} / ${totalSlides}</span>
+        </div>
+        <button class="hero-bm ${saved?'saved':''}" onclick="toggleBookmark('${bmKey}')">🔖 ${saved?(lang==="en"?"Saved":"सेव है"):(lang==="en"?"Save":"सेव करें")}</button>
+      </div>
+      <div class="seam-bar">
+        <span class="seam-tag green">${c.name[lang].toUpperCase()} • DAY 0–45</span>
+        <span class="seam-organ">🏆 ${c.info.var.split(",").slice(0,2).join(",")}</span>
+      </div>
+      <div class="cbody">
+        <h2 class="headline" onclick="toggleBookmark('${bmKey}')" title="Tap to bookmark">${c.name[lang]}: ${lang==="en"?"Seed Treatment, Varieties & Fertilizer Bags":"बीज उपचार, उन्नत किस्में व खाद बोरी"}</h2>
+        <div class="dline ipm">
+          <b>🌱 ${lang==="en"?"Seed Coat":"बीज उपचार"} (${seedKg} kg):</b> ${c.info.treat[lang]}
+        </div>
+        <div class="bp-grid">
+          <div class="bp-box"><small>${lang==="en"?"Top RJ Varieties":"राजस्थान किस्में"}</small><b>${c.info.var}</b></div>
+          <div class="bp-box"><small>${lang==="en"?"Sowing & Spacing":"बुवाई व दूरी"}</small><b>${c.info.win} (${c.info.spc})</b></div>
+        </div>
+        <div class="fert-strip">
+          <div style="font-size:.67rem;font-weight:900;color:var(--amb);text-transform:uppercase;margin-bottom:3px">🧪 ${lang==="en"?"Fertilizer Schedule ("+rawArea+" "+unitShort+")":"खाद मात्रा ("+rawArea+" "+unitShort+")"}</div>
+          ${c.ferts.map(f => {
+            const kg = (f.kg * a).toFixed(0);
+            const bags = (f.kg * a / f.bag).toFixed(1);
+            return `<div class="fert-row">
+              <span><b>${f.n[lang]}</b> <small style="color:var(--mut)">(${f.w[lang]})</small></span>
+              <b style="color:var(--p)">${kg} kg (${bags} ${lang==="en"?"bag":"बोरी"})</b>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>
+      <footer class="cdock">
+        <div class="dock-meta"><span>📋 SHC ref</span></div>
+        <div class="dock-btns">
+          <button class="dbtn ${saved?'bm-on':''}" onclick="toggleBookmark('${bmKey}')">🔖 ${saved?(lang==="en"?"Saved":"सेव"):(lang==="en"?"Save":"सेव")}</button>
+          <button class="dbtn share" onclick="openShareFor('${bmKey}')">📤 ${lang==="en"?"Share":"शेयर"}</button>
+          <button class="dbtn nxt" onclick="goToSlide(${nextIdx}, true)">${nxtLabel}</button>
+        </div>
+      </footer>
+    </article>
+  </section>`;
+}
+
+function buildPestDiseaseSlide(c, s, slideIdx, totalSlides, ctxInfo){
+  const { dist, rawArea, unitShort, unitFull, a, tankL } = ctxInfo;
+  const bmKey = `${c.id}::${s.id}`;
+  const saved = isBookmarked(bmKey);
+  const url = makeCardUrl(c.id, s.id);
+
+  const mIdx = medChoice[s.id] || 0;
+  const m = s.meds[mIdx] || s.meds[0];
+  const tot = (m.acre * a).toFixed(m.acre < 1 ? 2 : 0);
+  const perPVal = m.water ? Math.max(1, Math.round((m.acre * tankL) / m.water)) : 0;
+  const perPump = m.water ? `${perPVal} ${m.unit}` : (lang==="en"?"Soil mix":"मिट्टी में");
+  const tanksNum = m.water ? Math.max(1, Math.ceil((m.water * a) / tankL)) : 0;
+  const spoonHint = (!m.water || tankL >= 100) ? (m.water ? "Graduated jar" : "FYM / Sand") : (m.unit==="ml" ? `~${(perPVal/5).toFixed(1)} tsp` : `~${(perPVal/10).toFixed(1)} scoop`);
+
+  const paths = localPreview[s.id] ? [localPreview[s.id]] : candidatePaths(s.assetBase);
+  const heroInner = paths.length
+    ? `<img id="img-${s.id}-${slideIdx}" data-cid="${s.id}" data-crop="${c.id}" data-idx="0" data-paths='${JSON.stringify(paths)}' src="${paths[0]}" alt="${s.t.en}" onclick="openModal(this.src,'${s.t[lang].replace(/'/g,"")}')">
+       <div class="hero-grad"></div>
+       <button class="zoom-pill" onclick="openModal(document.getElementById('img-${s.id}-${slideIdx}')?.src,'${s.t[lang].replace(/'/g,"")}')">🔍 ${lang==="en"?"Zoom":"बड़ा देखें"}</button>`
+    : organHeroSvg(s);
+
+  const shareTxt = `*Fasal Panna — Rajasthan*\n📍 ${dist.en} | ${c.name[lang]} (${rawArea} ${unitFull})\n${s.kind==='pest'?'🐛':'🍄'} *${s.t[lang]}* (${s.stg})\n🔍 ${s.sym[lang]}\n🌿 IPM: ${s.ipm[lang]}\n💊 *${m.tech}* [${(m.brands||[]).slice(0,3).join(", ")}]\n• Per ${tankL}L Tank: ${perPump}\n• Total Needed: ${tot} ${m.unit} (${tanksNum||'-'} tanks)\n⏳ PHI: ${s.phi}` +
+    partnerFooterLine(dist.en);
+
+  sharePayloads[bmKey] = {
+    title: `Fasal Panna — ${c.name[lang]}: ${s.t[lang]}`,
+    text: shareTxt,
+    url,
+    slip: {
+      slug: s.id,
+      dist: dist.en, crop: c.name[lang], area: `${rawArea} ${unitFull}`,
+      badge: `${c.name[lang]} • ${s.kind.toUpperCase()} (${s.stg})`,
+      headline: s.t[lang],
+      line1: s.sym[lang],
+      line2: s.ipm[lang],
+      rxTitle: `${m.tech} (${m.grp})`,
+      brands: `Brands: ${(m.brands||[]).join(" • ")}`,
+      m1Lbl: `${tankL}L TANK`, m1Val: perPump,
+      m2Lbl: "TOTAL QTY", m2Val: `${tot} ${m.unit}`,
+      m3Lbl: "WATER TANKS", m3Val: tanksNum ? `${tanksNum} tanks` : "Soil",
+      phi: s.phi
+    }
+  };
+
+  const nextIdx = (slideIdx + 1) < totalSlides ? (slideIdx + 1) : 0;
+  const nxtLabel = (slideIdx + 1) < totalSlides ? (lang==="en"?"Flip ↓":"पलटें ↓") : (lang==="en"?"Top ⬆️":"शुरू ⬆️");
+
+  return `<section class="slide ${curSlide===slideIdx?'active':''}" id="slide-${s.id}-${slideIdx}">
+    <article class="scard">
+      <div class="hero" id="hero-${s.id}-${slideIdx}">
+        ${heroInner}
+        <div class="hero-top">
+          <span class="hbadge ${s.kind}">${s.kind==='pest'?'🐛 '+(lang==="en"?"Insect Pest":"कीट प्रबंधन"):'🍄 '+(lang==="en"?"Disease":"रोग प्रबंधन")} • ${s.stg}</span>
+          <span class="hbadge">${slideIdx + 1} / ${totalSlides}</span>
+        </div>
+        <button class="hero-bm ${saved?'saved':''}" onclick="toggleBookmark('${bmKey}')">🔖 ${saved?(lang==="en"?"Saved":"सेव है"):(lang==="en"?"Save":"सेव करें")}</button>
+      </div>
+      <div class="seam-bar">
+        <span class="seam-tag">${c.name[lang].toUpperCase()} • ${s.kind.toUpperCase()}</span>
+        <span class="seam-organ">🎯 ${s.organLbl[lang]}</span>
+      </div>
+      <div class="cbody">
+        <h2 class="headline" onclick="toggleBookmark('${bmKey}')" title="Tap to bookmark">${s.t[lang]}</h2>
+        <div class="digest">
+          <div class="dline sym"><b>🔍 ${lang==="en"?"Spot & ETL:":"पहचान व सीमा:"}</b> ${s.sym[lang]}</div>
+          <div class="dline ipm"><b>🌿 ${lang==="en"?"IPM First:":"प्रथम बचाव:"}</b> ${s.ipm[lang]}</div>
+          <div class="dline look"><b>⚠️ ${lang==="en"?"Look-Alike:":"भ्रम न करें:"}</b> ${s.look[lang]}</div>
+        </div>
+
+        <div class="dose-card">
+          ${s.meds.length > 1 ? `<div class="mol-tabs">
+            ${s.meds.map((opt, oi) => `<button class="mtab ${oi===mIdx?'on':''}" onclick="switchMed('${s.id}',${oi})">${oi+1}. ${(opt.brands&&opt.brands[0])?opt.brands[0].split(" ")[0]:opt.tech.split(" ")[0]}</button>`).join("")}
+          </div>` : ""}
+          <div class="mol-title">
+            <span>💊 ${m.tech}</span>
+            <span class="grp">${m.grp}</span>
+          </div>
+          <div class="brands-inline">🏷️ <span>${lang==="en"?"Brands:":"ब्रांड:"}</span> ${(m.brands||[]).join(" • ")}</div>
+          <div class="metrics">
+            <div class="mbox">
+              <small>${tankL}L ${lang==="en"?"TANK":"टंकी"}</small>
+              <b>${perPump}</b>
+              <i>${spoonHint}</i>
+            </div>
+            <div class="mbox">
+              <small>${lang==="en"?"TOTAL QTY":"कुल दवा"}</small>
+              <b>${tot} ${m.unit}</b>
+              <i>${rawArea} ${unitShort}</i>
+            </div>
+            <div class="mbox">
+              <small>${lang==="en"?"TANKS":"पानी टंकी"}</small>
+              <b>${tanksNum || "—"}</b>
+              <i>${m.water ? Math.round(m.water*a)+"L water" : "Soil"}</i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="cdock">
+        <div class="dock-meta">
+          <span class="phi-tag">⏳ ${s.phi}</span>
+          <label class="dbtn" style="padding:3px 6px" title="Test your own field photo">📷<input type="file" accept="image/*" hidden onchange="savePreview('${s.id}',this)"></label>
+        </div>
+        <div class="dock-btns">
+          <button class="dbtn ${saved?'bm-on':''}" onclick="toggleBookmark('${bmKey}')">🔖 ${saved?(lang==="en"?"Saved":"सेव"):(lang==="en"?"Save":"सेव")}</button>
+          <button class="dbtn share" onclick="openShareFor('${bmKey}')">📤 ${lang==="en"?"Share":"शेयर"}</button>
+          <button class="dbtn nxt" onclick="goToSlide(${nextIdx}, true)">${nxtLabel}</button>
+        </div>
+      </footer>
+    </article>
+  </section>`;
+}
+
+function buildRulesSlide(c, slideIdx, totalSlides, ctxInfo){
+  const { dist, rawArea, unitFull, a, tankL } = ctxInfo;
+  const bmKey = `${c.id}::rules`;
+  const saved = isBookmarked(bmKey);
+  const url = makeCardUrl(c.id, "rules");
+  const totalTanks = Math.ceil((200 * a) / tankL);
+
+  const shareTxt = `*Fasal Panna — 5 Safe Spraying Rules*\n1. Match technical molecule % & CIB&RC crop label.\n2. W-A-L-E Mixing: 50% Water → WP/WG → SC/SL → EC → Top up.\n3. Spray after 3:30 PM during flowering to save honeybees.\n4. Rotate IRAC/FRAC groups & observe PHI fodder wait days.\n5. Water: 180–220 L/acre (${totalTanks} × ${tankL}L tanks).` +
+    partnerFooterLine(dist.en);
+
+  sharePayloads[bmKey] = {
+    title: "Fasal Panna — W-A-L-E Tank Mixing & Spray Rules",
+    text: shareTxt,
+    url,
+    slip: {
+      slug: "spray-rules",
+      dist: dist.en, crop: c.name[lang], area: `${rawArea} ${unitFull}`,
+      badge: "SAFE TANK MIXING & COUNTER CHECKLIST",
+      headline: lang==="en" ? "5 Spray Rules Before Filling the Tank" : "स्प्रे टंकी भरने से पहले 5 सुरक्षा नियम",
+      line1: "W-A-L-E Order: 50% Water -> WP/WG Powders -> SC/SL Liquids -> EC Oils -> 100% Water",
+      line2: "Spray after 3:30 PM in bloom for honeybees; avoid Copper + Micronutrient blind mixes.",
+      rxTitle: "Verify Active Molecule % & CIB&RC Crop Leaflet",
+      brands: "Rotate IRAC / FRAC group numbers on consecutive sprays",
+      m1Lbl: "WATER / ACRE", m1Val: "180–220 L",
+      m2Lbl: `${tankL}L TANKS`, m2Val: `${totalTanks} tanks`,
+      m3Lbl: "HELPLINE", m3Val: "1551",
+      phi: "Per Label"
+    }
+  };
+
+  return `<section class="slide ${curSlide===slideIdx?'active':''}">
+    <article class="scard">
+      <div class="hero">
+        ${rulesHeroSvg(tankL)}
+        <div class="hero-top">
+          <span class="hbadge rule">🛡️ ${lang==="en"?"Final Panna: Safe Spraying":"अंतिम पन्ना: सुरक्षित स्प्रे"}</span>
+          <span class="hbadge">${slideIdx + 1} / ${totalSlides}</span>
+        </div>
+        <button class="hero-bm ${saved?'saved':''}" onclick="toggleBookmark('${bmKey}')">🔖 ${saved?(lang==="en"?"Saved":"सेव है"):(lang==="en"?"Save":"सेव करें")}</button>
+      </div>
+      <div class="seam-bar">
+        <span class="seam-tag blue">${lang==="en"?"FIELD & COUNTER RULES":"खेत व काउंटर नियम"}</span>
+        <span class="seam-organ">📞 KCC: 1800-180-1551</span>
+      </div>
+      <div class="cbody">
+        <h2 class="headline" onclick="toggleBookmark('${bmKey}')">${lang==="en"?"5 Spray Rules Before You Fill the Tank":"स्प्रे टंकी भरने से पहले 5 जरूरी सुरक्षा नियम"}</h2>
+        <div class="digest">
+          <div class="dline ipm"><b>1. ${lang==="en"?"Molecule & Label Check:":"टेक्निकल व लेबल जांच:"}</b> ${lang==="en"?"Brands are illustrative—match active % strength & CIB&RC crop leaflet at counter.":"ब्रांड केवल पहचान हेतु हैं—बोतल पर टेक्निकल % व CIB&RC फसल लेबल अवश्य मिलाएं।"}</div>
+          <div class="dline look"><b>2. ${lang==="en"?"Honeybee & Heat Window:":"मधुमक्खी व धूप नियम:"}</b> ${lang==="en"?"In Mustard, Gram & Guar bloom, spray after 3:30 PM; avoid sulphur >35°C.":"फूल अवस्था में शाम 3:30 बजे बाद ही स्प्रे करें; >35°C में सल्फर न छिड़कें।"}</div>
+          <div class="dline sym"><b>3. ${lang==="en"?"Group Rotation & PHI Fodder Wait:":"ग्रुप बदलाव व चारा सुरक्षा:"}</b> ${lang==="en"?"Switch IRAC/FRAC group on repeat spray; respect PHI days before cutting fodder.":"अगले स्प्रे में दूसरा IRAC/FRAC ग्रुप चुनें व PHI दिनों से पहले हरा चारा न काटें।"}</div>
+        </div>
+        <div class="bp-grid">
+          <div class="bp-box"><small>${lang==="en"?"Water Per Acre":"पानी प्रति एकड़"}</small><b>180–220 L (${totalTanks} × ${tankL}L)</b></div>
+          <div class="bp-box"><small>${lang==="en"?"Missing a Crop / Counter?":"नई फसल या काउंटर जोड़ें"}</small><b style="text-decoration:underline;cursor:pointer" onclick="openSheet('feedbackSheet')">💬 ${lang==="en"?"Tap to Message Us":"यहां संदेश भेजें"}</b></div>
+        </div>
+      </div>
+      <footer class="cdock">
+        <div class="dock-meta"><button class="dbtn" style="padding:3px 7px" onclick="window.print()">🖨️ Print</button></div>
+        <div class="dock-btns">
+          <button class="dbtn ${saved?'bm-on':''}" onclick="toggleBookmark('${bmKey}')">🔖 ${saved?(lang==="en"?"Saved":"सेव"):(lang==="en"?"Save":"सेव")}</button>
+          <button class="dbtn share" onclick="openShareFor('${bmKey}')">📤 ${lang==="en"?"Share":"शेयर"}</button>
+          <button class="dbtn nxt" onclick="goToSlide(0, true)">⬆️ ${lang==="en"?"First":"शुरू"}</button>
+        </div>
+      </footer>
+    </article>
+  </section>`;
+}
+
+function renderAll(){
+  updateBookmarkBadge();
+  const dist = DISTRICTS.find(d => d.en===document.getElementById("dist").value) || DISTRICTS[0];
+  const z = ZONES[dist.z];
+  const rawArea = parseFloat(document.getElementById("area").value) || 1;
+  const unitMult = parseFloat(document.getElementById("unit").value) || 1;
+  const unitShort = document.getElementById("unit").selectedOptions[0].text.split(" ")[0];
+  const unitFull = document.getElementById("unit").selectedOptions[0].text;
+  const a = rawArea * unitMult;
+  const tankL = parseFloat(document.getElementById("tank").value) || 15;
+  const ctxInfo = { dist, rawArea, unitShort, unitFull, a, tankL };
+
+  document.getElementById("setupSummary").textContent = `⚙️ ${lang==="en"?dist.en:dist.hi} • ${rawArea} ${unitShort}`;
+  document.getElementById("zoneNote").textContent = `📍 ${z.n} • Rain: ${z.r} • Soil: ${z.soil} • (${a.toFixed(2)} Acre eq.)`;
+
+  const sorted = [...CROPS].sort((x,y) => (z.c.includes(y.id)?1:0) - (z.c.includes(x.id)?1:0));
+  const savedChipHtml = `<button class="cchip saved-chip ${viewMode==='saved'?'on':''}" onclick="${bookmarks.length ? 'openSavedDeck()' : 'openSheet(\'bmSheet\')'}">
+    <span>🔖</span><span>${lang==="en"?"Saved":"सेव"} (${bookmarks.length})</span>
+  </button>`;
+
+  document.getElementById("cropBar").innerHTML = savedChipHtml + sorted.map(cr => {
+    const rec = z.c.includes(cr.id);
+    const isOn = viewMode === "crop" && cr.id === cropId;
+    return `<button class="cchip ${rec?"rec":""} ${isOn?"on":""}" onclick="selectCrop('${cr.id}')">
+      <span>${cr.icon}</span><span>${cr.name[lang]}${rec?" ★":""}</span>
+    </button>`;
+  }).join("");
+
+  const slidesHtml = [];
+  currentDeckKeys = [];
+
+  if(viewMode === "saved" && bookmarks.length > 0){
+    const validItems = bookmarks.map(bmKey => {
+      const [cId, cardId] = String(bmKey).split("::");
+      const cr = CROPS.find(x => x.id === cId);
+      if(!cr) return null;
+      if(cardId === "blueprint") return {type:"blueprint", cr, cardId:"blueprint"};
+      if(cardId === "rules") return {type:"rules", cr, cardId:"rules"};
+      const s = cr.cards.find(x => x.id === cardId);
+      return s ? {type:"card", cr, s, cardId:s.id} : null;
+    }).filter(Boolean);
+
+    totalCount = validItems.length;
+    if(curSlide >= totalCount) curSlide = 0;
+
+    validItems.forEach((it, idx) => {
+      currentDeckKeys.push({cropId: it.cr.id, cardId: it.cardId});
+      if(it.type === "blueprint") slidesHtml.push(buildBlueprintSlide(it.cr, idx, totalCount, ctxInfo));
+      else if(it.type === "rules") slidesHtml.push(buildRulesSlide(it.cr, idx, totalCount, ctxInfo));
+      else slidesHtml.push(buildPestDiseaseSlide(it.cr, it.s, idx, totalCount, ctxInfo));
+    });
+  } else {
+    viewMode = "crop";
+    const c = CROPS.find(x => x.id===cropId) || CROPS[0];
+    const totalSlides = c.cards.length + 2;
+    totalCount = totalSlides;
+    if(curSlide >= totalSlides) curSlide = 0;
+
+    currentDeckKeys.push({cropId: c.id, cardId: "blueprint"});
+    slidesHtml.push(buildBlueprintSlide(c, 0, totalSlides, ctxInfo));
+
+    c.cards.forEach((s, idx) => {
+      currentDeckKeys.push({cropId: c.id, cardId: s.id});
+      slidesHtml.push(buildPestDiseaseSlide(c, s, idx + 1, totalSlides, ctxInfo));
+    });
+
+    currentDeckKeys.push({cropId: c.id, cardId: "rules"});
+    slidesHtml.push(buildRulesSlide(c, totalSlides - 1, totalSlides, ctxInfo));
+  }
+
+  const host = document.getElementById("slidesHost");
+  host.innerHTML = slidesHtml.join("");
+
+  document.getElementById("rail").innerHTML = Array.from({length:totalCount}, (_,i) =>
+    `<button class="rdot ${i===curSlide?'on':''}" onclick="goToSlide(${i}, true)" aria-label="Panna ${i+1}"></button>`
+  ).join("");
+
+  syncUrlHashQuietly();
+
+  host.querySelectorAll("img[id^='img-']").forEach(img => {
+    img.addEventListener("error", function(){
+      let paths = [];
+      try { paths = JSON.parse(this.getAttribute("data-paths") || "[]"); } catch(e){}
+      let idx = parseInt(this.getAttribute("data-idx") || "0", 10) + 1;
+      if(idx < paths.length){
+        this.setAttribute("data-idx", String(idx));
+        this.src = paths[idx];
+      } else {
+        const cid = this.getAttribute("data-cid");
+        const crId = this.getAttribute("data-crop");
+        const crObj = CROPS.find(x => x.id === crId);
+        const cardObj = crObj?.cards.find(x => x.id === cid);
+        const heroBox = this.closest(".hero");
+        if(cardObj && heroBox){
+          const topBadges = heroBox.querySelector(".hero-top")?.outerHTML || "";
+          const bmBtn = heroBox.querySelector(".hero-bm")?.outerHTML || "";
+          heroBox.innerHTML = organHeroSvg(cardObj) + topBadges + bmBtn;
+        }
+      }
+    });
+  });
+}
+
+function renderSearchList(){
+  const q = (document.getElementById("qInput").value || "").trim().toLowerCase();
+  const hits = [];
+  CROPS.forEach(cr => {
+    cr.cards.forEach((s, idx) => {
+      const allBrands = s.meds.map(m => `${m.tech} ${(m.brands||[]).join(" ")}`).join(" • ");
+      const hay = `${cr.name.en} ${cr.name.hi} ${s.t.en} ${s.t.hi} ${s.sym.en} ${s.sym.hi} ${allBrands}`.toLowerCase();
+      if(!q || hay.includes(q)){
+        hits.push({cropId:cr.id, icon:cr.icon, cropName:cr.name[lang], slideIdx:idx+1, title:s.t[lang], kind:s.kind, brands:allBrands});
+      }
+    });
+  });
+
+  document.getElementById("searchList").innerHTML = hits.slice(0, 18).map(h => `
+    <div class="s-item" onclick="jumpToCropSlide('${h.cropId}', ${h.slideIdx})">
+      <div>
+        <strong>${h.icon} ${h.cropName} — ${h.title}</strong>
+        <small>${h.brands.slice(0, 95)}${h.brands.length>95?"...":""}</small>
+      </div>
+      <span class="seam-tag ${h.kind==='pest'?'':'blue'}" style="flex-shrink:0">${h.kind==='pest'?'PEST':'DISEASE'} →</span>
+    </div>
+  `).join("") || `<div style="padding:12px;color:var(--mut);font-size:.85rem">No matching brand or pest found.</div>`;
+}
+
+function jumpToCropSlide(cid, sIdx){
+  closeSheets();
+  viewMode = "crop";
+  cropId = cid;
+  curSlide = sIdx;
+  savePrefs();
+  renderAll();
+  syncUrlHashQuietly();
+  if(flipMode === "snap") setTimeout(() => goToSlide(sIdx, true), 50);
+}
+
+window.addEventListener("keydown", e => {
+  if(document.querySelector(".sheet-backdrop.open") || document.querySelector(".modal.open")) return;
+  if(e.key === "ArrowDown" || e.key === "PageDown"){ e.preventDefault(); if(curSlide < totalCount - 1) goToSlide(curSlide + 1, true); }
+  if(e.key === "ArrowUp"   || e.key === "PageUp")  { e.preventDefault(); if(curSlide > 0) goToSlide(curSlide - 1, true); }
+});
+
+window.addEventListener("hashchange", () => {
+  parsePartnerFromUrl();
+  if(applyHashRoute()){
+    renderAll();
+    if(flipMode === "snap") setTimeout(() => goToSlide(curSlide, false), 30);
+  }
+});
+
+/* PWA Install + Offline Status */
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  document.getElementById("installTopBtn").classList.add("show");
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  document.getElementById("installTopBtn").classList.remove("show");
+  showToast(lang==="en" ? "✓ Fasal Panna installed for offline use!" : "✓ फ़सल पन्ना ऑफलाइन उपयोग हेतु इंस्टॉल हो गया!");
+});
+
+async function triggerInstall(){
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    document.getElementById("installTopBtn").classList.remove("show");
+  } else {
+    showToast(lang==="en"
+      ? "Browser Menu (⋮ or Share) → Tap 'Add to Home Screen / Install App'"
+      : "ब्राउज़र मेनू (⋮) खोलें → 'Add to Home Screen / Install App' दबाएं");
+  }
+}
+
+function updateNetStatus(){
+  const dot = document.getElementById("netDot");
+  const online = navigator.onLine;
+  dot.classList.toggle("off", !online);
+  dot.title = online ? "Online (Offline Cache Active)" : "Offline Field Mode Active";
+}
+window.addEventListener("online",  () => { updateNetStatus(); showToast(lang==="en"?"🟢 Back Online":"🟢 ऑनलाइन"); });
+window.addEventListener("offline", () => { updateNetStatus(); showToast(lang==="en"?"⚡ Offline Field Mode Active":"⚡ ऑफलाइन मोड सक्रिय"); });
+
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+  });
+}
+
+/* Initialize */
+parsePartnerFromUrl();
+if(prefs.area) document.getElementById("area").value = prefs.area;
+if(prefs.unit) document.getElementById("unit").value = prefs.unit;
+if(prefs.tank) document.getElementById("tank").value = prefs.tank;
+document.getElementById("flipModeSel").value = flipMode;
+document.getElementById("stageWrap").classList.toggle("snap-mode", flipMode === "snap");
+document.body.classList.toggle("sunlight", sunlight);
+document.getElementById("langBtn").textContent = lang==="en" ? "हिंदी" : "EN";
+document.getElementById("appTitle").textContent = lang==="en" ? APP_CONFIG.appNameEn : APP_CONFIG.appNameHi;
+document.querySelectorAll(".belt").forEach(x => x.classList.remove("on"));
+if(document.getElementById("b-"+belt)) document.getElementById("b-"+belt).classList.add("on");
+updateNetStatus();
+populateDist();
+const routedFromHash = applyHashRoute();
+renderAll();
+if(routedFromHash && flipMode === "snap") setTimeout(() => goToSlide(curSlide, false), 40);
+</script>
+</body>
+</html>
